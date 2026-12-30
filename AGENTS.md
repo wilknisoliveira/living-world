@@ -21,10 +21,11 @@ Projeto greenfield em fase exploratória. O repositório ainda não contém cód
 
 ## Acesso ao GitHub no Codex
 
-- Use exclusivamente o plugin do GitHub no Codex para acessar o GitHub. Não recorra à GitHub CLI (`gh`) nem ao navegador.
+- Prefira o plugin do GitHub como ferramenta principal de acesso ao GitHub.
+- Se uma operação não puder ser feita pelo plugin, tente usar a GitHub CLI (`gh`).
 - Para verificar o acesso, consulte o perfil autenticado pelo plugin e leia o `README.md` de `wilknisoliveira/living-world`.
-- Registre tarefas como issues desse repositório e acompanhe-as no Project **Living World** da conta `wilknisoliveira`. Confirme o vínculo com o quadro pelo plugin antes de informá-lo como concluído.
-- Se o plugin não oferecer uma operação ou faltar permissão, informe a limitação e indique o que ficou pendente.
+- Registre tarefas como issues desse repositório e acompanhe-as no Project **Living World** da conta `wilknisoliveira`. Confirme o vínculo com o quadro antes de informá-lo como concluído.
+- Se a operação continuar indisponível, informe a limitação e indique o que ficou pendente.
 
 ## Hipóteses para o protótipo (a validar)
 
