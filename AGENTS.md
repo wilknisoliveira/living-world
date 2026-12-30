@@ -19,6 +19,13 @@ Projeto greenfield em fase exploratória. O repositório ainda não contém cód
 
 - `.agents/skills/` contém as seis skills `aipartner-*` e seus modelos.
 
+## Acesso ao GitHub no Codex
+
+- O plugin do GitHub está conectado no Codex. Use as ferramentas do plugin quando estiverem disponíveis na sessão e oferecerem a operação necessária.
+- A GitHub CLI (`gh`) funciona no ambiente Cloud com a autenticação existente da conta `wilknisoliveira`. Use-a quando as ferramentas do plugin estiverem ausentes ou não oferecerem a operação.
+- Confirme a autenticação e o acesso de leitura com `gh api user --jq .login`, `gh issue list --repo wilknisoliveira/living-world --limit 1` e `gh project list --owner wilknisoliveira`. Uma lista vazia indica que a consulta funcionou e não encontrou itens.
+- Registre tarefas como issues de `wilknisoliveira/living-world` e acompanhe-as no Project **Living World**, da conta `wilknisoliveira`. Consulte o número do Project com `gh project list --owner wilknisoliveira`.
+
 ## Hipóteses para o protótipo (a validar)
 
 - Simular uma vila sem interface gráfica, com 20 NPCs, cinco profissões, necessidades, recursos, relações e ciclo de dia e noite.
