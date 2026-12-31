@@ -14,6 +14,7 @@ Projeto greenfield em fase exploratória. O repositório ainda não contém cód
 
 - [README.md](README.md) identifica o projeto.
 - [LICENSE](LICENSE) estabelece os termos de uso e distribuição.
+- [Fluxo de trabalho](docs/fluxo-de-trabalho.md) define autorizações, registro de decisões e entregas. A cada turno com uma nova decisão sobre o fluxo, atualize o documento e o checklist da issue de implantação enquanto estiver aberta. Preserve edições de outros participantes.
 
 ## Estrutura
 
