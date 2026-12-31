@@ -33,7 +33,7 @@ Projeto greenfield em fase exploratória. O repositório ainda não contém cód
 - Prefira o plugin do GitHub como ferramenta principal de acesso ao GitHub.
 - Se uma operação não puder ser feita pelo plugin, tente usar a GitHub CLI (`gh`).
 - Para verificar o acesso, consulte o perfil autenticado pelo plugin e leia o `README.md` de `wilknisoliveira/living-world`.
-- Registre tarefas como issues desse repositório e acompanhe-as no Project **Living World** da conta `wilknisoliveira`. Confirme o vínculo com o quadro antes de informá-lo como concluído.
+- Registre tarefas como issues desse repositório e acompanhe-as no Project nº 1 da conta `wilknisoliveira`. Confirme o vínculo com o quadro antes de informá-lo como concluído.
 - Se a operação continuar indisponível, informe a limitação e indique o que ficou pendente.
 
 ## Hipóteses para o protótipo (a validar)

@@ -12,7 +12,7 @@ Cada tarefa tem uma issue com objetivo, contexto, pesquisa resumida, critérios 
 
 ## Onde acompanhar
 
-O repositório é público. As issues e seus comentários também são públicos. O Project **Living World**, da conta `wilknisoliveira`, deve ser privado. Confirme a visibilidade antes de preencher campos privados. O quadro organiza a própria issue, evitando uma segunda tarefa com o mesmo conteúdo.
+O repositório é público. As issues e seus comentários também são públicos. O Project nº 1 da conta `wilknisoliveira` deve ser privado. Confirme a visibilidade antes de preencher campos privados. O quadro organiza a própria issue, evitando uma segunda tarefa com o mesmo conteúdo.
 
 | Status no Project | Quando usar |
 | --- | --- |
@@ -26,7 +26,7 @@ O repositório é público. As issues e seus comentários também são públicos
 
 Mantenha prioridade, autonomia, decisão pendente, versão e **Codex Session** em campos do Project. Use labels para classificações simultâneas, como área e tipo de mudança. O estado aberta/fechada pertence à issue. O status pertence ao quadro. Preveja visões de decisões pendentes, desenvolvimento, roadmap, backlog técnico e entregas por versão.
 
-Use primeiro o plugin GitHub e recorra à CLI `gh` para operações indisponíveis. Se o quadro estiver inacessível, mantenha a issue atualizada, informe a pendência e confirme a sincronização quando o acesso voltar.
+Use primeiro o plugin GitHub e recorra à CLI `gh` para operações indisponíveis. Consulte o quadro com `gh project view 1 --owner wilknisoliveira --format json`. Se o quadro estiver inacessível, mantenha a issue atualizada, informe a pendência e confirme a sincronização quando o acesso voltar. Considere intermediar o acesso ao Project via GitHub Actions apenas em último caso.
 
 ## Entrada e continuidade
 
