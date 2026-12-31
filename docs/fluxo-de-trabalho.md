@@ -10,30 +10,43 @@ Ao fim de cada turno que alterar uma decisão sobre o fluxo, atualize a seção 
 
 Cada tarefa tem uma issue com objetivo, contexto, pesquisa resumida, critérios de aceite, dependências, nível de autonomia e decisões pendentes. Registre nela o resultado, a PR e as verificações realizadas. Uma nova sessão deve conseguir retomar o trabalho por esses registros. Decisões arquiteturais duradouras merecem um registro próprio ligado à issue.
 
-## Onde acompanhar
+## Fila e autorizações
 
-O repositório é público. As issues e seus comentários também são públicos. O Project nº 1 da conta `wilknisoliveira` deve ser privado. Confirme a visibilidade antes de preencher campos privados. O quadro organiza a própria issue, evitando uma segunda tarefa com o mesmo conteúdo.
+A issue é a fonte de verdade. O Project nº 1 de `wilknisoliveira` organiza as mesmas issues para acompanhamento visual. Mantenha o quadro privado e confirme a visibilidade antes de usar campos privados. Título, corpo, comentários e labels das issues são públicos.
 
-| Status no Project | Quando usar |
-| --- | --- |
-| Backlog | Ideia registrada e ainda sem pesquisa |
-| Research | Investigação em andamento ou decisão de escopo pendente |
-| Ready | Critérios claros, dependências resolvidas e implementação autorizada |
-| In Progress | Uma sessão assumiu a implementação |
-| Review | PR aberta, aguardando verificações ou aprovação |
-| Integrated | Mudança incorporada à `dev` |
-| Released | Publicação verificada e versão registrada |
+- Consulte o plugin GitHub primeiro. Use a CLI `gh` para operações ausentes. Filtre por `repo:wilknisoliveira/living-world is:issue project:wilknisoliveira/1` para conferir o vínculo. Na triagem, procure também `-project:wilknisoliveira/1` para recuperar itens ausentes.
+- Use uma label por dimensão exclusiva. Convenção a configurar: `priority:p0` a `priority:p3` em ordem decrescente de urgência, `autonomy:full`, `autonomy:implement` ou `autonomy:approval` para os níveis 1, 2 e 3, `source:manual` ou `source:codex` para origem. Combine tipo e área com `needs:po` e `needs:cto` quando houver decisão pendente.
+- Use uma label operacional da tabela por vez. Preserve as demais classificações ao mudar de fase. Acesse a issue pelo card para editar labels. Resolva sinais conflitantes antes de iniciar o trabalho. Consulte o histórico de aplicação da label e o escopo aprovado para validar a autorização.
+- Use milestones para objetivos e versões planejadas. Registre a versão publicada na GitHub Release e vincule as issues entregues.
 
-Mantenha prioridade, autonomia, decisão pendente, versão e **Codex Session** em campos do Project. Use labels para classificações simultâneas, como área e tipo de mudança. O estado aberta/fechada pertence à issue. O status pertence ao quadro. Preveja visões de decisões pendentes, desenvolvimento, roadmap, backlog técnico e entregas por versão.
+| Label operacional | Condição | Status nativo correspondente |
+| --- | --- | --- |
+| `status:backlog` | Ideia registrada | Backlog |
+| `status:research` | Pesquisa ou decisão pendente | Backlog ou In progress |
+| `status:ready` | Escopo e critérios claros, dependências resolvidas, implementação autorizada | Todo |
+| `status:in-progress` | Uma sessão assumiu o trabalho | In progress |
+| `status:review` | PR aberta para revisão | In review |
+| `status:integrated` | Mudança incorporada à dev | Done se o aceite da issue estiver completo |
+| `status:released` | Publicação verificada e versão registrada | Done |
 
-Use primeiro o plugin GitHub e recorra à CLI `gh` para operações indisponíveis. Consulte o quadro com `gh project view 1 --owner wilknisoliveira --format json`. Se o quadro estiver inacessível, mantenha a issue atualizada, informe a pendência e confirme a sincronização quando o acesso voltar. Considere intermediar o acesso ao Project via GitHub Actions apenas em último caso.
+## Kanban nativo
+
+O GitHub permite filtrar e exibir labels no quadro. Colunas aceitam seleção única ou iteração. O agrupamento por labels é indisponível. Salve visões para decisões (`label:"needs:po","needs:cto"`), fila (`label:"status:ready"`) e revisão (`label:"status:review"`). Verifique a inclusão automática para o repositório com filtro `is:issue`.
+
+O recurso **Sync with issue status** está em prévia pública. O repositório e o Project têm o mesmo proprietário. Para testar, configure as colunas pelo campo **Status** com os nomes da tabela e ative **Project → … → Workflows → Statuses → Sync with issue status**. A sincronização começa com a próxima mudança. Valide nos dois sentidos com a issue de teste #1, entre Backlog e Todo, restaurando o estado inicial. Mover para Done fecha a issue. Voltar para um status aberto pode reabri-la.
+
+O Codex consegue consultar `status:"In progress"` na busca de issues e alterar o status via REST (`PATCH /repos/{owner}/{repo}/issues/{number}`, campo `status`). A alteração na #2 foi validada. A sincronização visual depende do piloto. Atribuir uma pessoa pode gerar Todo e vincular uma PR pode gerar In progress ou In review. Movimentos de coluna e status automáticos, isoladamente, não autorizam implementação ou merge.
+
+A operação independe de leitura e escrita diretas nos campos do Project. Reavalie essa integração se o conector ganhar suporte. Reserve a intermediação pelo Actions como último recurso. O PO/CTO administra proteções de branch e permissões do repositório.
+
+Referências: [quadro](https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/customizing-the-board-layout), [status de issues](https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issue-statuses), [sincronização](https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-built-in-automations#enabling-issue-status-sync).
 
 ## Entrada e continuidade
 
 1. **Pedido manual.** O PO/CTO abre uma issue ou descreve o pedido em uma conversa. O Codex procura trabalho equivalente, cria ou aproveita a issue, faz a pesquisa e propõe critérios de aceite. A triagem deve identificar também issues abertas diretamente no GitHub.
 2. **Descoberta diária.** O Codex consulta a direção aprovada, o repositório, o quadro, issues, PRs e falhas de CI. Compara oportunidades, pesquisa as mais relevantes e registra até duas propostas novas por dia. Pode encerrar sem sugestões. Cada proposta explica o problema, evidências, alternativas, impacto e decisão solicitada.
-3. **Conversa privada.** Use o título `[#<número>] <assunto>`. O ambiente expõe `CODEX_THREAD_ID`. Valide a abertura do link pelo proprietário e a restrição de acesso antes de gravá-lo no campo privado do Project. Mantenha links e identificadores de sessão fora de issues, PRs e arquivos públicos. A criação e a retomada automáticas de uma conversa dedicada por issue dependem do piloto.
-4. **Autorização.** O PO/CTO pode pedir a implementação na conversa, mover o item para `Ready` ou aplicar `codex:ready`. Registre a decisão e o escopo na issue. Confira a origem da autorização e a versão do escopo. Um pedido de implementação autoriza essa etapa. A aprovação de merge segue a tabela abaixo.
+3. **Conversa privada.** Use o título `[#<número>] <assunto>`. Para sessões com a rota observada, monte `https://chatgpt.com/local/<CODEX_THREAD_ID>`. O ID coincidiu com a URL fornecida pelo proprietário na sessão da #2. Confira a rota para cada tipo de sessão, inclusive agendadas. O link direto serve para retomar a conversa. Antes de colocá-lo em uma issue pública, confirme a abertura pelo proprietário, a restrição a terceiros e a autorização para expor o endereço. Até lá, use a busca pelo número da issue e entregue o link na conversa privada.
+4. **Autorização.** O PO/CTO pode pedir a implementação na sessão ou aplicar `status:ready` na issue, inclusive pelo card. Registre a decisão e o escopo. O Codex só pode marcar uma tarefa como pronta por conta própria nos níveis que permitem implementação autônoma. Reavalie o escopo se a issue mudar. A aprovação do merge segue a tabela abaixo.
 
 ## Autonomia e aprovação
 
@@ -45,7 +58,7 @@ Use primeiro o plugin GitHub e recorra à CLI `gh` para operações indisponíve
 
 Pesquisa e abertura de propostas são permitidas nos três níveis. Para nível 1, exija mudança limitada e reversível, critérios verificáveis e ausência de impacto sensível. Se surgir dúvida ou o escopo crescer, reclassifique e peça a decisão necessária. Uma alteração na própria política de autonomia exige nível 3.
 
-Para aprovar o merge pela sessão ou pelo quadro, vincule a decisão à PR e ao commit revisado. Reavalie após novos commits. Respeite as proteções de branch. Em caso de bloqueio, registre o motivo, a decisão necessária e o próximo passo.
+Para aprovar o merge pela sessão ou por decisão explícita registrada na PR, vincule a decisão à PR e ao commit revisado. Reavalie após novos commits. Respeite as proteções de branch. Em caso de bloqueio, registre o motivo, a decisão necessária e o próximo passo.
 
 ## Rotinas previstas no Codex Cloud
 
@@ -65,7 +78,7 @@ Crie a branch vinculada à issue a partir de `dev`. Use o número da issue e um 
 
 Abra a PR para `dev` com referência à issue, escopo, evidências de aceite, testes, limitações e nota de versão. Confira o diff e o CI do commit atual. Quando a mudança envolver NPCs, indique quais decisões exigem inferência e como chamadas, custo e latência variam com a população. Registre verificações indisponíveis. A ausência de CI impede o merge autônomo.
 
-Após o merge, marque o item como `Integrated` e registre a PR. Uma issue de implantação com várias entregas permanece aberta até concluir seu checklist.
+Após o merge, marque a entrega como `status:integrated` e registre a PR. Uma issue de implantação com várias entregas permanece aberta até concluir seu checklist.
 
 ## Publicação futura
 
@@ -73,9 +86,11 @@ A direção do produto, o público e o primeiro experimento precedem a escolha d
 
 A proposta é uma janela diária de madrugada pelo GitHub Actions, inicialmente às 03h de Brasília. Se houver mudanças, selecione a revisão exata de `dev`, valide-a e publique o artefato correspondente. Verifique a entrega e mantenha `main` alinhada à versão efetivamente publicada. Se houver falha, preserve ou restaure a última versão funcional e registre o incidente. A estratégia de reversão depende do formato de distribuição.
 
-Após sucesso, crie uma tag por data como `v2026.12.30`, acrescentando `.1` para a segunda publicação do dia. Gere uma GitHub Release com novidades, correções, melhorias, links para PRs e indicação das entregas autônomas. Preencha a versão e marque os itens publicados como `Released` no Project. Sem mudanças, encerre sem gerar versão.
+Após sucesso, crie uma tag por data como `v2026.12.30`, acrescentando `.1` para a segunda publicação do dia. Gere uma GitHub Release com novidades, correções, melhorias, links para PRs e indicação das entregas autônomas. Vincule a versão e marque as issues publicadas com `status:released`. Sem mudanças, encerre sem gerar versão.
 
 ## Histórico de decisões
+
+- **Integração nativa.** A limitação de acesso aos campos do Project é aceitável. Issues e labels sustentam a fila e as aprovações. O status nativo permite acompanhar o progresso sem depender de um intermediário.
 
 - **Documentação para agentes.** A fonte de cada decisão deve permitir a retomada sem reler a conversa. Siga as [regras de documentação](../AGENTS.md#como-documentar-para-as-próximas-sessões) para distribuir instruções, procedimentos e evidências.
 
