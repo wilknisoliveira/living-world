@@ -14,7 +14,15 @@ Projeto greenfield em fase exploratória. O repositório ainda não contém cód
 
 - [README.md](README.md) identifica o projeto.
 - [LICENSE](LICENSE) estabelece os termos de uso e distribuição.
-- [Fluxo de trabalho](docs/fluxo-de-trabalho.md) define autorizações, registro de decisões e entregas. A cada turno com uma nova decisão sobre o fluxo, atualize o documento e o checklist da issue de implantação enquanto estiver aberta. Preserve edições de outros participantes.
+- [Fluxo de trabalho](docs/fluxo-de-trabalho.md) define autorizações, registro de decisões e entregas.
+
+## Como documentar para as próximas sessões
+
+- Mantenha `AGENTS.md` curto, com regras gerais e links para a fonte de cada decisão. Use o README para apresentar o projeto.
+- Escreva `docs/` para agentes que retomam o trabalho sem acesso à conversa. Use títulos pesquisáveis, termos exatos do código e regras curtas. Registre a decisão, quando se aplica, suas restrições e como verificar o resultado. Distinga hipóteses, decisões e comportamento validado.
+- A cada turno com uma decisão duradoura, atualize a seção pertinente no mesmo trabalho. Substitua instruções obsoletas e preserve edições alheias. Inclua justificativas, exemplos ou diagramas apenas quando resolverem uma ambiguidade operacional.
+- Coloque procedimentos reutilizáveis em `.agents/skills/<nome>/SKILL.md`. Referencie a regra em `docs/` em vez de duplicá-la.
+- Registre andamento, bloqueios e evidências na issue. Para mudanças no fluxo, atualize também o checklist de implantação enquanto estiver aberto.
 
 ## Estrutura
 

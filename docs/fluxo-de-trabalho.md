@@ -77,4 +77,6 @@ Após sucesso, crie uma tag por data como `v2026.12.30`, acrescentando `.1` para
 
 ## Histórico de decisões
 
+- **Documentação para agentes.** A fonte de cada decisão deve permitir a retomada sem reler a conversa. Siga as [regras de documentação](../AGENTS.md#como-documentar-para-as-próximas-sessões) para distribuir instruções, procedimentos e evidências.
+
 - **Abertura da #2.** O projeto adotou o Codex Cloud para operar sem depender do PC pessoal. A cadência de Delivery começa em quatro horas para avaliar consumo e tempo de espera. A publicação automática ficou adiada até definir o produto e o que será distribuído.
