@@ -33,9 +33,11 @@ A issue é a fonte de verdade. O Project nº 1 de `wilknisoliveira` organiza as 
 
 O GitHub permite filtrar e exibir labels no quadro. Colunas aceitam seleção única ou iteração. O agrupamento por labels é indisponível. Salve visões para decisões (`label:"needs:po","needs:cto"`), fila (`label:"status:ready"`) e revisão (`label:"status:review"`). Verifique a inclusão automática para o repositório com filtro `is:issue`.
 
-O recurso **Sync with issue status** está em prévia pública. O repositório e o Project têm o mesmo proprietário. Para testar, configure as colunas pelo campo **Status** com os nomes da tabela e ative **Project → … → Workflows → Statuses → Sync with issue status**. A sincronização começa com a próxima mudança. Valide nos dois sentidos com a issue de teste #1, entre Backlog e Todo, restaurando o estado inicial. Mover para Done fecha a issue. Voltar para um status aberto pode reabri-la.
+O PO/CTO ativou **Workflows → Statuses → Sync with issue status** no Project nº 1. O recurso está em prévia pública. A sincronização usa opções do campo **Status** com nomes correspondentes aos status das issues. Mover para Done pode fechar a issue e voltar para um status aberto pode reabri-la.
 
-O Codex consegue consultar `status:"In progress"` na busca de issues e alterar o status via REST (`PATCH /repos/{owner}/{repo}/issues/{number}`, campo `status`). A alteração na #2 foi validada. A sincronização visual depende do piloto. Atribuir uma pessoa pode gerar Todo e vincular uma PR pode gerar In progress ou In review. Movimentos de coluna e status automáticos, isoladamente, não autorizam implementação ou merge.
+- **Quadro → issue.** No teste da #1, mover o card de Backlog para Ready gerou um evento no Project e a issue permaneceu em Backlog. O quadro usa Ready e o repositório oferece Todo. Trate Ready como coluna visual. Para repetir o teste com nomes correspondentes, use Backlog e In progress ou configure Todo no quadro. Verifique o status da issue e restaure Backlog.
+- **Issue → quadro.** Alterar a #1 de Backlog para In progress e de volta gerou dois eventos `project_v2_item_status_changed` em `GET /repos/{owner}/{repo}/issues/{number}/timeline`. Esses eventos confirmam mudanças no Project. A integração atual não expõe os valores de destino por essa consulta.
+- **Operação.** Busque `status:"In progress"` para o status nativo e `label:"status:ready"` para a fila autorizada. Atualize o status nativo por `PATCH /repos/{owner}/{repo}/issues/{number}` com o campo `status`. Atribuir uma pessoa pode gerar Todo e vincular uma PR pode gerar In progress ou In review. Nunca deduza autorização de implementação ou merge apenas da coluna, do status nativo ou do evento.
 
 A operação independe de leitura e escrita diretas nos campos do Project. Reavalie essa integração se o conector ganhar suporte. Reserve a intermediação pelo Actions como último recurso. O PO/CTO administra proteções de branch e permissões do repositório.
 
@@ -45,7 +47,7 @@ Referências: [quadro](https://docs.github.com/en/issues/planning-and-tracking-w
 
 1. **Pedido manual.** O PO/CTO abre uma issue ou descreve o pedido em uma conversa. O Codex procura trabalho equivalente, cria ou aproveita a issue, faz a pesquisa e propõe critérios de aceite. A triagem deve identificar também issues abertas diretamente no GitHub.
 2. **Descoberta diária.** O Codex consulta a direção aprovada, o repositório, o quadro, issues, PRs e falhas de CI. Compara oportunidades, pesquisa as mais relevantes e registra até duas propostas novas por dia. Pode encerrar sem sugestões. Cada proposta explica o problema, evidências, alternativas, impacto e decisão solicitada.
-3. **Conversa privada.** Use o título `[#<número>] <assunto>`. Para sessões com a rota observada, monte `https://chatgpt.com/local/<CODEX_THREAD_ID>`. O ID coincidiu com a URL fornecida pelo proprietário na sessão da #2. Confira a rota para cada tipo de sessão, inclusive agendadas. O link direto serve para retomar a conversa. Antes de colocá-lo em uma issue pública, confirme a abertura pelo proprietário, a restrição a terceiros e a autorização para expor o endereço. Até lá, use a busca pelo número da issue e entregue o link na conversa privada.
+3. **Conversa privada.** Use o título `[#<número>] <assunto>`. Para sessões com a rota observada, monte `https://chatgpt.com/local/<CODEX_THREAD_ID>`. Na #2, o ID coincidiu com a URL e o proprietário confirmou a reabertura da conversa. Confira a rota para cada tipo de sessão, inclusive agendadas. O link direto serve para retomar a conversa. Antes de colocá-lo em uma issue pública, confirme a restrição a terceiros e a autorização para expor o endereço. Até lá, use a busca pelo número da issue e entregue o link na conversa privada.
 4. **Autorização.** O PO/CTO pode pedir a implementação na sessão ou aplicar `status:ready` na issue, inclusive pelo card. Registre a decisão e o escopo. O Codex só pode marcar uma tarefa como pronta por conta própria nos níveis que permitem implementação autônoma. Reavalie o escopo se a issue mudar. A aprovação do merge segue a tabela abaixo.
 
 ## Autonomia e aprovação
@@ -89,6 +91,8 @@ A proposta é uma janela diária de madrugada pelo GitHub Actions, inicialmente 
 Após sucesso, crie uma tag por data como `v2026.12.30`, acrescentando `.1` para a segunda publicação do dia. Gere uma GitHub Release com novidades, correções, melhorias, links para PRs e indicação das entregas autônomas. Vincule a versão e marque as issues publicadas com `status:released`. Sem mudanças, encerre sem gerar versão.
 
 ## Histórico de decisões
+
+- **Piloto do quadro e da sessão.** A diferença entre Ready e Todo reforça o uso da label para aprovação. A rota direta permite ao proprietário retomar o trabalho sem criar um link de compartilhamento.
 
 - **Integração nativa.** A limitação de acesso aos campos do Project é aceitável. Issues e labels sustentam a fila e as aprovações. O status nativo permite acompanhar o progresso sem depender de um intermediário.
 
