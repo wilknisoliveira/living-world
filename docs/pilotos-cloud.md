@@ -36,3 +36,15 @@ Os prompts de leitura acima servem apenas para o piloto. Ao ativar a rotina, man
 - No ensaio da #2, dois processos no mesmo Cloud usaram a operação de criação de referência `POST /repos/wilknisoliveira/living-world/git/refs` para a mesma branch `docs/2-operacao-cloud` no mesmo SHA de dev. Um recebeu 201 e o outro 422 com `Reference already exists`. Esse resultado vale para uma referência idêntica. Outros erros 422 exigem diagnóstico.
 - O ensaio não garante exclusividade entre nomes de branch diferentes, retomadas simultâneas ou duas Schedules independentes. Não trate a existência da branch como autorização para assumir o trabalho. Não exclua nem sobrescreva uma reserva desconhecida.
 - Para um teste entre sessões, confira que apenas uma iniciou o trabalho e a outra parou antes de editar. Após interrupção, confirme que a retomada preservou o SHA e o vínculo da PR. Registre falhas e evidências na #2 fora dos turnos de leitura.
+
+## Protótipo de reserva por issue
+
+Em avaliação na #2. Execute apenas o [teste local](../scripts/test_reserva.py) em uma worktree nova com `TMPDIR="$PWD" python -B scripts/test_reserva.py`. O teste cria um remoto Git temporário e dois clones dentro da worktree. Não habilite o [utilitário](../scripts/reserva.py) nas rotinas recorrentes até validar o protocolo entre sessões Cloud. As operações de publicação do utilitário usam o remoto `origin` do diretório atual.
+
+A reserva é cooperativa. Todos os participantes precisam usar a mesma referência `refs/heads/lw-reservas/<número>`, independentemente do nome da branch de entrega. A referência guarda um histórico separado com árvore vazia. O estado livre permanece registrado. Não apague nem force a referência.
+
+1. Confira repositório, autorização, estado da issue, responsável e PR antes de tentar reservar. Em leitura ou sem item autorizado, encerre sem publicação.
+2. No ensaio de escrita, use `reservar N`. Só continue se o processo terminar com sucesso e confirmar `ativa SHA`. Dois candidatos criam commits diferentes a partir do mesmo estado. O Git aceita somente um avanço normal. Em caso de erro ou resultado incerto, pare e compare o SHA da tentativa com `consultar N`.
+3. Registre o SHA confirmado e a sessão responsável no andamento da issue. Revalide escopo, autorização e propriedade com `verificar N SHA` antes de editar e publicar. O SHA é público e não autentica o responsável. Uma reserva não substitui autorização, proteção de branch ou isolamento em worktree.
+4. Registre branch, commit da entrega, validações e próximo passo antes de `liberar N SHA`. A liberação vale para a execução atual. A branch remota da entrega persiste entre turnos. Se uma sessão parar abruptamente, a reserva não expira. Confirme que ela parou e reconcilie o registro antes de qualquer recuperação. Se houver dúvida, solicite decisão ao PO/CTO.
+5. Exija uma única execução vencedora, recusa de SHA obsoleto, recuperação após interrupção e ausência de PR duplicada. A simulação em clones locais não cobre as permissões do GitHub, o disparo simultâneo de Schedules ou a recuperação de trabalho local perdido.

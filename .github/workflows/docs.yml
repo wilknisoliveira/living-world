@@ -27,3 +27,5 @@ jobs:
         run: git diff --check "$BASE_SHA...$HEAD_SHA"
       - run: python -m pip install -r scripts/requirements-ci.txt
       - run: python scripts/check_docs.py
+      - name: Testar reserva concorrente em clones locais
+        run: python -B scripts/test_reserva.py
