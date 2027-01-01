@@ -20,6 +20,10 @@ Projeto greenfield em fase exploratória. O repositório ainda não contém cód
 
 Trate o checkout inicial como compartilhado e somente leitura. Antes de criar, editar ou excluir qualquer arquivo, crie uma nova worktree Git exclusiva desta execução e confirme sua raiz. Toda escrita de arquivos fica dentro dela, inclusive em uso manual, scripts e testes. Nunca reutilize a worktree de outra execução. Sem isolamento verificável, pare. Siga o [procedimento de worktrees](docs/fluxo-de-trabalho.md#worktree-por-execução).
 
+## Reserva antes de implementar
+
+Em implementações manuais e agendadas, siga a [skill de Delivery](.agents/skills/living-world-delivery/SKILL.md) e a [reserva por issue](docs/pilotos-cloud.md#reserva-por-issue). Consulte a ativação na #2. O protocolo em avaliação só pode ser exercitado em ensaios autorizados. Para pedidos manuais fora do ensaio, confira a responsabilidade antes de editar e interrompa em caso de disputa.
+
 ## Entregas em vários turnos
 
 Agrupe commits relacionados na mesma [branch de trabalho](docs/fluxo-de-trabalho.md#branches-e-pull-requests). Registre a referência remota e o próximo passo na issue. Ao retomar, crie outra worktree a partir do SHA publicado. Abra uma única PR quando o pacote estiver pronto para revisão. Encerrar um turno não exige abrir PR.
