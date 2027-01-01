@@ -47,7 +47,7 @@ Referências: [quadro](https://docs.github.com/en/issues/planning-and-tracking-w
 ## Entrada e continuidade
 
 1. **Pedido manual.** O PO/CTO abre uma issue ou descreve o pedido em uma conversa. O Codex procura trabalho equivalente, cria ou aproveita a issue, faz a pesquisa e propõe critérios de aceite. A triagem deve identificar também issues abertas diretamente no GitHub.
-2. **Descoberta diária.** O Codex consulta a direção aprovada, o repositório, o quadro, issues, PRs e falhas de CI. Compara oportunidades, pesquisa as mais relevantes e registra até duas propostas novas por dia. Pode encerrar sem sugestões. Cada proposta explica o problema, evidências, alternativas, impacto e decisão solicitada.
+2. **Descoberta diária.** O Codex consulta a direção aprovada, o repositório, o quadro, issues, PRs e falhas de CI. Aplique os [critérios de Discovery](../.agents/skills/living-world-discovery/SKILL.md). Exija direção aprovada, evidência de impacto atual e ausência de cobertura nas issues, inclusive subtarefas com outro título. Sem acesso suficiente ao backlog, encerre sem propor. Enquanto o núcleo do produto estiver indefinido, suspenda sugestões de produto e limite a análise a problemas comprovados no trabalho autorizado. Zero propostas é um resultado válido. O limite diário é de duas.
 3. **Conversa privada.** Use o título `[#<número>] <assunto>`. O PO/CTO autorizou a publicação do endereço direto da sessão de trabalho na issue pública. Use `[Abrir sessão no Codex](https://chatgpt.com/local/<CODEX_THREAD_ID>)` com o ID da conversa responsável pela tarefa. O proprietário validou a reabertura da #2. Preserve o vínculo principal ao executar triagens e pilotos. Não gere links de compartilhamento. Se o ID não estiver disponível, use a referência à issue no título e deixe a URL pendente.
 4. **Autorização.** O PO/CTO pode pedir a implementação na sessão ou aplicar `status:ready` na issue, inclusive pelo card. Registre a decisão e o escopo. O Codex só pode marcar uma tarefa como pronta por conta própria nos níveis que permitem implementação autônoma. Reavalie o escopo se a issue mudar. A aprovação do merge segue a tabela abaixo.
 
@@ -67,13 +67,13 @@ Para aprovar o merge pela sessão ou por decisão explícita registrada na PR, v
 
 | Rotina | Frequência inicial | Resultado esperado |
 | --- | --- | --- |
-| Discovery | Diária | Propostas pesquisadas e priorizadas |
-| Delivery | A cada 4 horas | Retomar ou iniciar uma tarefa autorizada por vez |
-| Maintenance | Diária | Identificar falhas de CI, PRs paradas, bloqueios e divergências do quadro |
+| [Discovery](../.agents/skills/living-world-discovery/SKILL.md) | Diária | Zero a duas propostas fundamentadas |
+| [Delivery](../.agents/skills/living-world-delivery/SKILL.md) | A cada 4 horas | Retomar ou iniciar uma tarefa autorizada por vez |
+| [Maintenance](../.agents/skills/living-world-maintenance/SKILL.md) | Diária | Identificar falhas de CI, PRs paradas, bloqueios e divergências do quadro |
 
 Antes da ativação, teste a execução com o computador pessoal desligado, o ambiente selecionado, o checkout correto e as credenciais necessárias. Verifique se duas execuções concorrentes conseguem reservar uma única vez a mesma tarefa. Reutilize a branch e a PR existentes em novas tentativas. Um pedido direto na conversa pode antecipar o próximo ciclo. Ajuste a frequência conforme consumo, espera e volume de trabalho.
 
-Versione as rotinas de descoberta, pesquisa, entrega e manutenção em `.agents/skills/`. As skills `aipartner-*` ficam disponíveis para uso manual. O agente implementador verifica o próprio diff e executa os testes com apoio do CI, sem subagente de revisão.
+A [pesquisa](../.agents/skills/living-world-research/SKILL.md) atende uma proposta por vez na sessão solicitante. As skills versionadas em `.agents/skills/` podem ser invocadas manualmente. Sua presença no checkout não ativa agendamentos. As skills `aipartner-*` ficam disponíveis para uso manual. O agente implementador verifica o próprio diff e executa os testes com apoio do CI, sem subagente de revisão.
 
 ### Pilotos de leitura agendados
 
@@ -83,7 +83,7 @@ No segundo piloto, a execução agendada na conversa existente herdou o Cloud. O
 
 ### Piloto de escrita
 
-Na conversa existente, a execução confirmou que o link derivado de `CODEX_THREAD_ID` coincidia com o da #2, publicou a [skill de Delivery](../.agents/skills/living-world-delivery/SKILL.md) no commit `e094e5a` e abriu a [PR #4](https://github.com/wilknisoliveira/living-world/pull/4) para `dev`. O teste usou autorização pela sessão e terminou sem merge. A atualização posterior da mesma branch reutilizou a PR.
+Na conversa existente, a execução confirmou que o link derivado de `CODEX_THREAD_ID` coincidia com o da #2, publicou a [skill de Delivery](../.agents/skills/living-world-delivery/SKILL.md) no commit `e094e5a` e abriu a [PR #4](https://github.com/wilknisoliveira/living-world/pull/4) para `dev`. O teste usou autorização pela sessão e terminou sem merge. Depois do CI, o PO/CTO aprovou o commit `3fd6d12` na sessão e a PR foi integrada em `dev` no commit `0cdf9d6`. A atualização posterior da mesma branch reutilizou a PR.
 
 Um teste local com dois clones e commits divergentes para a mesma branch aceitou um push e rejeitou o outro. Um terceiro clone recuperou o commit publicado. Isso não evita trabalho duplicado antes do push. Ainda falta validar a reserva concorrente da issue e a retomada após falha entre execuções Cloud.
 
