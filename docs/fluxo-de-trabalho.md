@@ -47,7 +47,7 @@ Referências: [quadro](https://docs.github.com/en/issues/planning-and-tracking-w
 ## Entrada e continuidade
 
 1. **Pedido manual.** O PO/CTO abre uma issue ou descreve o pedido em uma conversa. O Codex procura trabalho equivalente, cria ou aproveita a issue, faz a pesquisa e propõe critérios de aceite. A triagem deve identificar também issues abertas diretamente no GitHub.
-2. **Descoberta diária.** O Codex consulta a direção aprovada, o repositório, o quadro, issues, PRs e falhas de CI. Compara oportunidades, pesquisa as mais relevantes e registra até duas propostas novas por dia. Pode encerrar sem sugestões. Cada proposta explica o problema, evidências, alternativas, impacto e decisão solicitada.
+2. **Descoberta diária.** O Codex consulta a direção aprovada, o repositório, o quadro, issues, PRs e falhas de CI. Aplique os [critérios de Discovery](../.agents/skills/living-world-discovery/SKILL.md). Exija direção aprovada, evidência de impacto atual e ausência de cobertura nas issues, inclusive subtarefas com outro título. Sem acesso suficiente ao backlog, encerre sem propor. Enquanto o núcleo do produto estiver indefinido, suspenda sugestões de produto e limite a análise a problemas comprovados no trabalho autorizado. Zero propostas é um resultado válido. O limite diário é de duas.
 3. **Conversa privada.** Use o título `[#<número>] <assunto>`. O PO/CTO autorizou a publicação do endereço direto da sessão de trabalho na issue pública. Use `[Abrir sessão no Codex](https://chatgpt.com/local/<CODEX_THREAD_ID>)` com o ID da conversa responsável pela tarefa. O proprietário validou a reabertura da #2. Preserve o vínculo principal ao executar triagens e pilotos. Não gere links de compartilhamento. Se o ID não estiver disponível, use a referência à issue no título e deixe a URL pendente.
 4. **Autorização.** O PO/CTO pode pedir a implementação na sessão ou aplicar `status:ready` na issue, inclusive pelo card. Registre a decisão e o escopo. O Codex só pode marcar uma tarefa como pronta por conta própria nos níveis que permitem implementação autônoma. Reavalie o escopo se a issue mudar. A aprovação do merge segue a tabela abaixo.
 
@@ -67,7 +67,7 @@ Para aprovar o merge pela sessão ou por decisão explícita registrada na PR, v
 
 | Rotina | Frequência inicial | Resultado esperado |
 | --- | --- | --- |
-| [Discovery](../.agents/skills/living-world-discovery/SKILL.md) | Diária | Propostas pesquisadas e priorizadas |
+| [Discovery](../.agents/skills/living-world-discovery/SKILL.md) | Diária | Zero a duas propostas fundamentadas |
 | [Delivery](../.agents/skills/living-world-delivery/SKILL.md) | A cada 4 horas | Retomar ou iniciar uma tarefa autorizada por vez |
 | [Maintenance](../.agents/skills/living-world-maintenance/SKILL.md) | Diária | Identificar falhas de CI, PRs paradas, bloqueios e divergências do quadro |
 
