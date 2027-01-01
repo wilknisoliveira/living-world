@@ -24,7 +24,7 @@ Para leitura, use o checkout compartilhado sem criar worktree. Antes de qualquer
 
 1. Na nova worktree, retome a branch da entrega pelo SHA remoto ou inicie a mudança a partir de `dev` conforme as [regras de PR](../../../docs/fluxo-de-trabalho.md#branches-e-pull-requests). Limite o diff ao escopo autorizado.
 2. Revise o próprio diff, execute os testes aplicáveis e confira `git diff --check` e `git diff --cached --check`. Registre falhas e verificações indisponíveis. Faça commit apenas dos arquivos da entrega e push normal. Em conflito, preserve o trabalho e informe o bloqueio.
-3. Antes de abrir uma PR, consulte novamente as PRs da branch. Abra ou atualize uma única PR para `dev`. Inclua issue, escopo, aceite, testes, limitações e nota de versão. Evite fechar uma issue parcialmente atendida. Confira base, origem, SHA e CI. Use `status:review` ao encaminhar a tarefa para revisão.
+3. Se o pacote ainda estiver em construção, registre o SHA remoto e o próximo passo na issue e encerre sem abrir PR. Na retomada, preserve a branch remota. Quando o pacote estiver pronto, confira o diff acumulado contra `dev`. Antes de abrir uma PR, consulte novamente as PRs da branch. Abra ou atualize uma única PR para `dev`. Inclua issue, escopo, aceite, testes, limitações e nota de versão. Evite fechar uma issue parcialmente atendida. Confira base, origem, SHA e CI. Use `status:review` ao encaminhar a tarefa para revisão.
 4. Respeite as proteções e o limite da execução. Em piloto sem merge, pare na PR. Merge autônomo depende da ativação validada, nível 1, aceite e CI verde no commit atual. Nos níveis 2 e 3 exija aprovação do PO/CTO vinculada à PR e ao commit revisado. Reavalie após novos commits.
 
 ## Registrar e encerrar

@@ -139,6 +139,10 @@ Worktrees separam arquivos e índices. Duas execuções ainda podem escolher a m
 
 Crie a branch vinculada à issue a partir de `dev`. Use o número da issue e um resumo, por exemplo `feat/42-fome` ou `fix/53-duplicacao`. Também são válidos `docs/`, `refactor/` e `chore/`. Reserve `hotfix/` para correções urgentes de produção e reincorpore a correção à `dev`. A primeira branch documental parte de `main`, única branch disponível na abertura da #2.
 
+Uma entrega pode ocupar vários turnos. Defina na issue o resultado esperado do pacote e mantenha a mesma branch remota para seus commits relacionados. Publique incrementos verificáveis com push normal. Registre SHA, validações e pendências a cada etapa. Mantenha `status:in-progress` durante a construção. Na retomada, confirme a ponta remota e use uma nova worktree. Não inclua tarefas independentes no pacote.
+
+Quando os critérios do pacote estiverem atendidos, revise o diff acumulado contra `dev` e rode os testes locais. Se faltarem etapas, continue na mesma branch. Consulte PRs existentes antes de publicar para revisão. Abra uma única PR ou atualize a existente. O CI de PR começa nessa etapa. A aprovação cobre o SHA final do conjunto.
+
 Abra a PR para `dev` com referência à issue, escopo, evidências de aceite, testes, limitações e nota de versão. Confira o diff e o CI do commit atual. Quando a mudança envolver NPCs, indique quais decisões exigem inferência e como chamadas, custo e latência variam com a população. Registre verificações indisponíveis. A ausência de CI impede o merge autônomo.
 
 Após o merge, marque a entrega como `status:integrated` e registre a PR. Uma issue de implantação com várias entregas permanece aberta até concluir seu checklist.
