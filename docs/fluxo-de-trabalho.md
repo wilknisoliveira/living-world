@@ -77,15 +77,31 @@ Versione as rotinas de descoberta, pesquisa, entrega e manutenção em `.agents/
 
 ### Pilotos de leitura agendados
 
-No primeiro piloto, Scheduled criou uma conversa e a mensagem agendada foi concluída. O plugin GitHub leu as três issues do quadro e a documentação na branch de trabalho. A execução informou `No execution environment is selected for this turn.` Sem checkout ou `CODEX_THREAD_ID`, o piloto validou a consulta ao backlog. A execução de código continua pendente.
+No primeiro piloto, Scheduled criou uma conversa e a mensagem agendada foi concluída. O plugin GitHub leu as três issues do quadro e a documentação na branch de trabalho. A execução informou `No execution environment is selected for this turn.` Sem checkout ou `CODEX_THREAD_ID`, o piloto validou a consulta ao backlog. O turno não executou comandos no checkout.
 
-Compare uma nova conversa com uma execução na conversa existente que já usa o ambiente Cloud. A seleção `inherited` sem detalhes do ambiente é inconclusiva. Se Runs estiver vazio, confira o primeiro turno da conversa gerada e a resposta à mensagem agendada. Exija evidência de comandos executados naquele turno antes de habilitar Delivery. [Relato semelhante no Codex](https://github.com/openai/codex/issues/69036).
+No segundo piloto, a execução agendada na conversa existente herdou o Cloud. O ambiente estava conectado e em execução. Em `/workspace/living-world`, Git confirmou a árvore de trabalho, a branch `docs/2-fluxo-de-trabalho` e a revisão `1cfb656`. O agente leu as instruções e o fluxo locais e encontrou as mesmas três issues pelo plugin, sem tarefas autorizadas. Para Delivery, prefira uma conversa dedicada já ligada ao ambiente. Ainda faltam os testes de escrita, validação, push, PR, retomada e concorrência.
+
+A seleção `inherited` sem detalhes do ambiente é inconclusiva. Se Runs estiver vazio, confira a mensagem agendada e a resposta no histórico da conversa. [Relato semelhante no Codex](https://github.com/openai/codex/issues/69036).
 
 Use uma execução única antes de ativar rotinas recorrentes. Registre o resultado na #2 e mantenha o endereço da conversa no relatório privado. Para repetir o piloto:
 
 1. Confirme o ambiente Cloud e confira repositório, branch e revisão do checkout. Leia as instruções da revisão em uso. Enquanto a documentação estiver só em `docs/2-fluxo-de-trabalho`, consulte essa referência explicitamente.
 2. Busque `repo:wilknisoliveira/living-world is:issue is:open project:wilknisoliveira/1` pelo plugin. Repita com `label:"status:ready"`. Informe os números encontrados, inclusive quando a fila estiver vazia. Preserve o GitHub e o checkout em modo de leitura.
 3. Retorne na conversa privada o link da #2 e o link gerado para a própria sessão, se disponível. Confira o histórico de execução, o ambiente observado e se o link abre uma conversa diferente da original. Um agendamento salvo, sozinho, não comprova execução.
+
+### Contexto das execuções recorrentes
+
+Inclua no prompt salvo de cada rotina seu objetivo, o repositório, a fonte de autorização, o caminho das instruções e a condição de parada. Uma conversa existente reaproveita contexto. Trate o histórico como auxiliar, pois a compactação pode resumir instruções antigas.
+
+1. **Início e retomada.** Confirme ambiente, revisão e estado da árvore. Releia `AGENTS.md`, a seção aplicável deste fluxo e a skill da rotina na revisão aprovada. Consulte a fila atual, a issue, a aprovação, a branch e a PR. Valide novamente o escopo após interrupção ou compactação. Sem tarefa elegível, encerre.
+2. **Durante.** Limite as consultas ao necessário. Ao concluir uma etapa persistente, registre o progresso autorizado na issue ou PR. Evite carregar logs completos na conversa.
+3. **Fim.** Para execuções com escrita autorizada, atualize o registro da tarefa com issue, branch, revisão, PR, verificações, bloqueio e próximo passo. Em leitura, devolva apenas o relatório. Preserve a aprovação original e sinalize mudanças de escopo.
+
+**Compactação em avaliação.** Mantenha a compactação automática padrão no Cloud. O comando interativo `/compact` e o método `thread/compact/start` do App Server são controles de interfaces distintas. A opção `model_post_turn_compact_threshold_percent` é reconhecida pela CLI. Seu efeito sobre Schedules no Cloud continua sem validação. Não dependa de uma chamada a Compact no texto da rotina.
+
+**Teste isolado.** Use uma conversa descartável no mesmo tipo de ambiente, sem dados reais nem acesso de escrita ao projeto. No primeiro turno, defina uma regra de resposta, um marcador aleatório para a tarefa A concluída e outro para a B pendente. Guarde os valores esperados fora do chat. Execute `/compact` após a resposta e confira a conclusão. No próximo turno agendado, peça a regra e os marcadores sem repetir os valores, confirme o checkout e verifique se a tarefa A permaneceu encerrada. Compare com um controle sem compactação. Registre omissões, tempo e consumo quando disponíveis. Repetir após vários ciclos antes de automatizar. Um teste manual valida retenção, não o disparo automático.
+
+Referências: [Schedules](https://learn.chatgpt.com/docs/automations#schedule-a-task-inside-a-chat), [comandos do app](https://learn.chatgpt.com/docs/reference/slash-commands), [configuração](https://learn.chatgpt.com/docs/config-file/config-reference), [App Server](https://learn.chatgpt.com/docs/app-server#trigger-thread-compaction).
 
 ## Branches e pull requests
 
@@ -104,6 +120,8 @@ A proposta é uma janela diária de madrugada pelo GitHub Actions, inicialmente 
 Após sucesso, crie uma tag por data como `v2026.12.30`, acrescentando `.1` para a segunda publicação do dia. Gere uma GitHub Release com novidades, correções, melhorias, links para PRs e indicação das entregas autônomas. Vincule a versão e marque as issues publicadas com `status:released`. Sem mudanças, encerre sem gerar versão.
 
 ## Histórico de decisões
+
+- **Continuidade do Delivery.** O segundo piloto comprovou o acesso ao checkout na mesma conversa. Recuperar o estado pelo GitHub a cada ciclo reduz a dependência de instruções antigas e permite trocar de conversa.
 
 - **Piloto do quadro e da sessão.** A sincronização nos dois sentidos foi validada com nomes correspondentes. Todo indica planejamento e a autorização continua explícita. A rota direta permite ao proprietário retomar o trabalho sem criar um link de compartilhamento.
 
