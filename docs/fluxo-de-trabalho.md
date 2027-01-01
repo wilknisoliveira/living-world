@@ -12,7 +12,7 @@ Cada tarefa tem uma issue com objetivo, contexto, pesquisa resumida, critérios 
 
 ## Fila e autorizações
 
-A issue é a fonte de verdade. O Project nº 1 de `wilknisoliveira` organiza as mesmas issues para acompanhamento visual. Mantenha o quadro privado e confirme a visibilidade antes de usar campos privados. Título, corpo, comentários e labels das issues são públicos.
+A issue é a fonte de verdade. O Project nº 1 de `wilknisoliveira` organiza as mesmas issues para acompanhamento visual. O PO/CTO confirmou a visibilidade privada do quadro. Título, corpo, comentários e labels das issues são públicos.
 
 - Consulte o plugin GitHub primeiro. Use a CLI `gh` para operações ausentes. Filtre por `repo:wilknisoliveira/living-world is:issue project:wilknisoliveira/1` para conferir o vínculo. Na triagem, procure também `-project:wilknisoliveira/1` para recuperar itens ausentes.
 - Use uma label por dimensão exclusiva. Convenção configurada no repositório em GitHub Labels — `priority:p0` a `priority:p3` em ordem decrescente de urgência, `autonomy:full`, `autonomy:implement` ou `autonomy:approval` para os níveis 1, 2 e 3, `source:manual` ou `source:codex` para origem. Combine tipo e área com `needs:po` e `needs:cto` quando houver decisão pendente.
@@ -48,7 +48,7 @@ Referências: [quadro](https://docs.github.com/en/issues/planning-and-tracking-w
 
 1. **Pedido manual.** O PO/CTO abre uma issue ou descreve o pedido em uma conversa. O Codex procura trabalho equivalente, cria ou aproveita a issue, faz a pesquisa e propõe critérios de aceite. A triagem deve identificar também issues abertas diretamente no GitHub.
 2. **Descoberta diária.** O Codex consulta a direção aprovada, o repositório, o quadro, issues, PRs e falhas de CI. Compara oportunidades, pesquisa as mais relevantes e registra até duas propostas novas por dia. Pode encerrar sem sugestões. Cada proposta explica o problema, evidências, alternativas, impacto e decisão solicitada.
-3. **Conversa privada.** Use o título `[#<número>] <assunto>`. Para sessões com a rota observada, monte `https://chatgpt.com/local/<CODEX_THREAD_ID>`. Na #2, o ID coincidiu com a URL e o proprietário confirmou a reabertura da conversa. Confira a rota para cada tipo de sessão, inclusive agendadas. O link direto serve para retomar a conversa. Antes de colocá-lo em uma issue pública, confirme a restrição a terceiros e a autorização para expor o endereço. Até lá, use a busca pelo número da issue e entregue o link na conversa privada.
+3. **Conversa privada.** Use o título `[#<número>] <assunto>`. O PO/CTO autorizou a publicação do endereço direto da sessão de trabalho na issue pública. Use `[Abrir sessão no Codex](https://chatgpt.com/local/<CODEX_THREAD_ID>)` com o ID da conversa responsável pela tarefa. O proprietário validou a reabertura da #2. Preserve o vínculo principal ao executar triagens e pilotos. Não gere links de compartilhamento. Se o ID não estiver disponível, use a referência à issue no título e deixe a URL pendente.
 4. **Autorização.** O PO/CTO pode pedir a implementação na sessão ou aplicar `status:ready` na issue, inclusive pelo card. Registre a decisão e o escopo. O Codex só pode marcar uma tarefa como pronta por conta própria nos níveis que permitem implementação autônoma. Reavalie o escopo se a issue mudar. A aprovação do merge segue a tabela abaixo.
 
 ## Autonomia e aprovação
@@ -75,7 +75,11 @@ Antes da ativação, teste a execução com o computador pessoal desligado, o am
 
 Versione as rotinas de descoberta, pesquisa, entrega e manutenção em `.agents/skills/`. As skills `aipartner-*` ficam disponíveis para uso manual. O agente implementador verifica o próprio diff e executa os testes com apoio do CI, sem subagente de revisão.
 
-### Piloto de leitura em nova conversa
+### Pilotos de leitura agendados
+
+No primeiro piloto, Scheduled criou uma conversa e a mensagem agendada foi concluída. O plugin GitHub leu as três issues do quadro e a documentação na branch de trabalho. A execução informou `No execution environment is selected for this turn.` Sem checkout ou `CODEX_THREAD_ID`, o piloto validou a consulta ao backlog. A execução de código continua pendente.
+
+Compare uma nova conversa com uma execução na conversa existente que já usa o ambiente Cloud. A seleção `inherited` sem detalhes do ambiente é inconclusiva. Se Runs estiver vazio, confira o primeiro turno da conversa gerada e a resposta à mensagem agendada. Exija evidência de comandos executados naquele turno antes de habilitar Delivery. [Relato semelhante no Codex](https://github.com/openai/codex/issues/69036).
 
 Use uma execução única antes de ativar rotinas recorrentes. Registre o resultado na #2 e mantenha o endereço da conversa no relatório privado. Para repetir o piloto:
 
