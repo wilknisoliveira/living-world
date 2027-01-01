@@ -15,7 +15,7 @@ Cada tarefa tem uma issue com objetivo, contexto, pesquisa resumida, critérios 
 A issue é a fonte de verdade. O Project nº 1 de `wilknisoliveira` organiza as mesmas issues para acompanhamento visual. Mantenha o quadro privado e confirme a visibilidade antes de usar campos privados. Título, corpo, comentários e labels das issues são públicos.
 
 - Consulte o plugin GitHub primeiro. Use a CLI `gh` para operações ausentes. Filtre por `repo:wilknisoliveira/living-world is:issue project:wilknisoliveira/1` para conferir o vínculo. Na triagem, procure também `-project:wilknisoliveira/1` para recuperar itens ausentes.
-- Use uma label por dimensão exclusiva. Convenção a configurar: `priority:p0` a `priority:p3` em ordem decrescente de urgência, `autonomy:full`, `autonomy:implement` ou `autonomy:approval` para os níveis 1, 2 e 3, `source:manual` ou `source:codex` para origem. Combine tipo e área com `needs:po` e `needs:cto` quando houver decisão pendente.
+- Use uma label por dimensão exclusiva. Convenção configurada no repositório em GitHub Labels — `priority:p0` a `priority:p3` em ordem decrescente de urgência, `autonomy:full`, `autonomy:implement` ou `autonomy:approval` para os níveis 1, 2 e 3, `source:manual` ou `source:codex` para origem. Combine tipo e área com `needs:po` e `needs:cto` quando houver decisão pendente.
 - Use uma label operacional da tabela por vez. Preserve as demais classificações ao mudar de fase. Acesse a issue pelo card para editar labels. Resolva sinais conflitantes antes de iniciar o trabalho. Consulte o histórico de aplicação da label e o escopo aprovado para validar a autorização.
 - Use milestones para objetivos e versões planejadas. Registre a versão publicada na GitHub Release e vincule as issues entregues.
 
@@ -74,6 +74,14 @@ Para aprovar o merge pela sessão ou por decisão explícita registrada na PR, v
 Antes da ativação, teste a execução com o computador pessoal desligado, o ambiente selecionado, o checkout correto e as credenciais necessárias. Verifique se duas execuções concorrentes conseguem reservar uma única vez a mesma tarefa. Reutilize a branch e a PR existentes em novas tentativas. Um pedido direto na conversa pode antecipar o próximo ciclo. Ajuste a frequência conforme consumo, espera e volume de trabalho.
 
 Versione as rotinas de descoberta, pesquisa, entrega e manutenção em `.agents/skills/`. As skills `aipartner-*` ficam disponíveis para uso manual. O agente implementador verifica o próprio diff e executa os testes com apoio do CI, sem subagente de revisão.
+
+### Piloto de leitura em nova conversa
+
+Use uma execução única antes de ativar rotinas recorrentes. Registre o resultado na #2 e mantenha o endereço da conversa no relatório privado. Para repetir o piloto:
+
+1. Confirme o ambiente Cloud e confira repositório, branch e revisão do checkout. Leia as instruções da revisão em uso. Enquanto a documentação estiver só em `docs/2-fluxo-de-trabalho`, consulte essa referência explicitamente.
+2. Busque `repo:wilknisoliveira/living-world is:issue is:open project:wilknisoliveira/1` pelo plugin. Repita com `label:"status:ready"`. Informe os números encontrados, inclusive quando a fila estiver vazia. Preserve o GitHub e o checkout em modo de leitura.
+3. Retorne na conversa privada o link da #2 e o link gerado para a própria sessão, se disponível. Confira o histórico de execução, o ambiente observado e se o link abre uma conversa diferente da original. Um agendamento salvo, sozinho, não comprova execução.
 
 ## Branches e pull requests
 
