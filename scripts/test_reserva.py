@@ -42,11 +42,34 @@ class TestReserva(unittest.TestCase):
                     stale = previous or "0" * 40
                     for action in ("liberar", "verificar"):
                         self.assertNotEqual(reserve(clones[0], action, stale).returncode, 0)
-                    # Outro processo recupera o SHA registrado antes da interrupção.
+                    # Interrupção simulada. A retomada exige confirmação e troca o SHA.
+                    if previous is None:
+                        self.assertNotEqual(reserve(clones[0], "recuperar", sha).returncode, 0)
+                        def recover(path):
+                            return reserve(path, "recuperar", sha, "--confirmar-parada")
+
+                        attempts = list(pool.map(recover, clones))
+                        valid = [r for r in attempts if r.returncode == 0]
+                        self.assertEqual(len(valid), 1)
+                        old = sha
+                        sha = valid[0].stdout.split()[-1]
+                        self.assertNotEqual(old, sha)
+                        self.assertNotEqual(reserve(clones[0], "liberar", old).returncode, 0)
+                        self.assertNotEqual(reserve(clones[0], "verificar", old).returncode, 0)
+                        self.assertNotEqual(reserve(clones[0], "reservar").returncode, 0)
+
                     self.assertEqual(reserve(clones[1], "verificar", sha).returncode, 0)
                     self.assertEqual(reserve(clones[1], "liberar", sha).returncode, 0)
                     self.assertTrue(reserve(clones[0], "consultar").stdout.startswith("livre "))
                     previous = sha
+            ref = "refs/heads/lw-reservas/2"
+            run(clones[0], "git", "fetch", "origin", ref)
+            run(clones[0], "git", "checkout", "--detach", "FETCH_HEAD")
+            run(clones[0], "git", "commit", "--allow-empty", "-m", "estado desconhecido")
+            run(clones[0], "git", "push", "origin", "HEAD:" + ref)
+            self.assertIn("Referência desconhecida", reserve(clones[1], "reservar").stderr)
+            run(clones[1], "git", "remote", "set-url", "--push", "origin", "outro")
+            self.assertIn("distintos", reserve(clones[1], "reservar").stderr)
             for path in clones:
                 self.assertEqual(run(path, "git", "status", "--porcelain").stdout, "")
 

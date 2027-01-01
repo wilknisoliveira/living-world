@@ -12,7 +12,12 @@ def git(*args):
 
 def tip(ref):
     row = git("ls-remote", "--refs", "origin", ref)
-    return row.split()[0] if row else None
+    if not row:
+        return None
+    fields = row.split()
+    if len(fields) != 2 or fields[1] != ref or not re.fullmatch("[0-9a-f]{40}", fields[0]):
+        raise SystemExit("Resposta remota ambígua. Pare.")
+    return fields[0]
 
 
 def read(ref):
@@ -20,6 +25,8 @@ def read(ref):
     if not sha:
         return None, "livre"
     git("fetch", "--quiet", "--no-write-fetch-head", "--no-tags", "origin", sha)
+    if git("ls-tree", sha):
+        raise SystemExit("A referência contém arquivos. Pare.")
     message = git("show", "-s", "--format=%B", sha)
     if not re.fullmatch(r"lw-reserva-v1 (ativa|livre) [0-9a-f]{32}", message):
         raise SystemExit("Referência desconhecida. Pare e verifique o histórico.")
@@ -43,12 +50,19 @@ def publish(ref, old, state):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["consultar", "reservar", "verificar", "liberar"])
+    parser.add_argument("action", choices=["consultar", "reservar", "verificar", "liberar", "recuperar"])
     parser.add_argument("issue", type=int)
     parser.add_argument("sha", nargs="?")
+    parser.add_argument("--confirmar-parada", action="store_true",
+                        help="Confirma que o responsável anterior parou e o registro foi reconciliado.")
     args = parser.parse_args()
-    if args.issue < 1 or bool(args.sha) != (args.action in {"verificar", "liberar"}):
-        parser.error("Use issue positiva e informe o SHA apenas para verificar ou liberar.")
+    if args.confirmar_parada != (args.action == "recuperar"):
+        parser.error("Somente recuperar exige --confirmar-parada.")
+    if args.issue < 1 or bool(args.sha) != (args.action in {"verificar", "liberar", "recuperar"}):
+        parser.error("Use issue positiva e informe o SHA apenas para verificar, recuperar ou liberar.")
+    urls = git("remote", "get-url", "--push", "--all", "origin").splitlines()
+    if urls != [git("remote", "get-url", "origin")]:
+        raise SystemExit("Origem de leitura e destino de publicação distintos. Pare.")
     ref = f"refs/heads/lw-reservas/{args.issue}"
     old, state = read(ref)
     if args.action == "consultar":
@@ -59,6 +73,9 @@ def main():
         publish(ref, old, "ativa")
     elif state != "ativa" or old != args.sha:
         raise SystemExit("Reserva divergente. Pare.")
+    elif args.action == "recuperar":
+        # Transição ativa -> ativa sem janela livre entre os responsáveis.
+        publish(ref, old, "ativa")
     elif args.action == "verificar":
         print(state, old)
     else:
