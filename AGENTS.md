@@ -26,7 +26,7 @@ Projeto greenfield em fase exploratória. O repositório ainda não contém cód
 
 ## Estrutura
 
-- `.agents/skills/` contém as seis skills manuais `aipartner-*` e a [skill de Delivery](.agents/skills/living-world-delivery/SKILL.md).
+- `.agents/skills/` contém as seis skills manuais `aipartner-*` e as [rotinas do Living World](docs/fluxo-de-trabalho.md#rotinas-previstas-no-codex-cloud).
 - Para validar documentação e skills, siga o [procedimento de CI](docs/fluxo-de-trabalho.md#validação-de-documentação-e-skills).
 
 ## Acesso ao GitHub no Codex

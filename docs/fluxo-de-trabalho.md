@@ -67,13 +67,13 @@ Para aprovar o merge pela sessão ou por decisão explícita registrada na PR, v
 
 | Rotina | Frequência inicial | Resultado esperado |
 | --- | --- | --- |
-| Discovery | Diária | Propostas pesquisadas e priorizadas |
-| Delivery | A cada 4 horas | Retomar ou iniciar uma tarefa autorizada por vez |
-| Maintenance | Diária | Identificar falhas de CI, PRs paradas, bloqueios e divergências do quadro |
+| [Discovery](../.agents/skills/living-world-discovery/SKILL.md) | Diária | Propostas pesquisadas e priorizadas |
+| [Delivery](../.agents/skills/living-world-delivery/SKILL.md) | A cada 4 horas | Retomar ou iniciar uma tarefa autorizada por vez |
+| [Maintenance](../.agents/skills/living-world-maintenance/SKILL.md) | Diária | Identificar falhas de CI, PRs paradas, bloqueios e divergências do quadro |
 
 Antes da ativação, teste a execução com o computador pessoal desligado, o ambiente selecionado, o checkout correto e as credenciais necessárias. Verifique se duas execuções concorrentes conseguem reservar uma única vez a mesma tarefa. Reutilize a branch e a PR existentes em novas tentativas. Um pedido direto na conversa pode antecipar o próximo ciclo. Ajuste a frequência conforme consumo, espera e volume de trabalho.
 
-Versione as rotinas de descoberta, pesquisa, entrega e manutenção em `.agents/skills/`. As skills `aipartner-*` ficam disponíveis para uso manual. O agente implementador verifica o próprio diff e executa os testes com apoio do CI, sem subagente de revisão.
+A [pesquisa](../.agents/skills/living-world-research/SKILL.md) atende uma proposta por vez na sessão solicitante. As skills versionadas em `.agents/skills/` podem ser invocadas manualmente. Sua presença no checkout não ativa agendamentos. As skills `aipartner-*` ficam disponíveis para uso manual. O agente implementador verifica o próprio diff e executa os testes com apoio do CI, sem subagente de revisão.
 
 ### Pilotos de leitura agendados
 
@@ -83,7 +83,7 @@ No segundo piloto, a execução agendada na conversa existente herdou o Cloud. O
 
 ### Piloto de escrita
 
-Na conversa existente, a execução confirmou que o link derivado de `CODEX_THREAD_ID` coincidia com o da #2, publicou a [skill de Delivery](../.agents/skills/living-world-delivery/SKILL.md) no commit `e094e5a` e abriu a [PR #4](https://github.com/wilknisoliveira/living-world/pull/4) para `dev`. O teste usou autorização pela sessão e terminou sem merge. A atualização posterior da mesma branch reutilizou a PR.
+Na conversa existente, a execução confirmou que o link derivado de `CODEX_THREAD_ID` coincidia com o da #2, publicou a [skill de Delivery](../.agents/skills/living-world-delivery/SKILL.md) no commit `e094e5a` e abriu a [PR #4](https://github.com/wilknisoliveira/living-world/pull/4) para `dev`. O teste usou autorização pela sessão e terminou sem merge. Depois do CI, o PO/CTO aprovou o commit `3fd6d12` na sessão e a PR foi integrada em `dev` no commit `0cdf9d6`. A atualização posterior da mesma branch reutilizou a PR.
 
 Um teste local com dois clones e commits divergentes para a mesma branch aceitou um push e rejeitou o outro. Um terceiro clone recuperou o commit publicado. Isso não evita trabalho duplicado antes do push. Ainda falta validar a reserva concorrente da issue e a retomada após falha entre execuções Cloud.
 
