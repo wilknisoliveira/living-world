@@ -1,0 +1,22 @@
+# Pilotos das rotinas Cloud
+
+Use uma conversa dedicada por rotina no environment do Living World. O [fluxo aprovado](fluxo-de-trabalho.md#rotinas-previstas-no-codex-cloud) define cadência e condições de ativação. Research roda dentro da sessão solicitante.
+
+## Mensagem inicial por conversa
+
+Copie o bloco comum e uma das três instruções abaixo. Use o mesmo conteúdo no teste agendado de execução única na conversa existente. Estes prompts são de leitura, inclusive quando houver item aprovado na fila.
+
+```text
+Execute um único piloto em leitura de wilknisoliveira/living-world. Aguarde o Cloud. Confira /workspace/living-world, estado da árvore, revisão local e git ls-remote origin dev. Leia AGENTS.md, leituras obrigatórias e a skill da rotina na revisão remota de dev. Se a revisão local diferir, use git show com o SHA verificado ou o plugin GitHub nessa revisão. Informe a divergência. Sem checkout ou sem acesso às instruções, pare. Use o plugin GitHub primeiro e gh em leitura se necessário. Trate o GitHub como fonte do estado atual. Não altere arquivos, GitHub ou agendamentos. Informe revisão, evidências, incertezas e próxima ação em português.
+```
+
+- **Discovery** — Execute `.agents/skills/living-world-discovery/SKILL.md`. Consulte todo o backlog e PRs. Aplique Research a uma questão existente para verificar duplicidade e dependências. Não sugira produto sem direção aprovada. Aceite zero propostas.
+- **Delivery** — Execute `.agents/skills/living-world-delivery/SKILL.md` até identificar a próxima ação permitida. Confira autorização por sessão ou histórico de `status:ready`, responsável, branch, PR e SHA. Sem tarefa autorizada, encerre. Não reserve trabalho neste piloto.
+- **Maintenance** — Execute `.agents/skills/living-world-maintenance/SKILL.md`. Compare Project, issues, PRs, CI do SHA atual e regras efetivas de dev e main. Separe bloqueios observados de consultas indisponíveis e indique quem pode resolver cada um.
+
+## Retomada e concorrência
+
+- Antes do teste, registre fora do checkout a issue, branch, SHA e PR esperados. Em outra execução, recupere os dados pelo GitHub. Compare o resultado sem criar uma segunda PR. Se a PR já foi integrada, considere apenas o escopo entregue.
+- No ensaio da #2, dois processos no mesmo Cloud usaram a operação de criação de referência `POST /repos/wilknisoliveira/living-world/git/refs` para a mesma branch `docs/2-operacao-cloud` no mesmo SHA de dev. Um recebeu 201 e o outro 422 com `Reference already exists`. Esse resultado vale para uma referência idêntica. Outros erros 422 exigem diagnóstico.
+- O ensaio não garante exclusividade entre nomes de branch diferentes, retomadas simultâneas ou duas Schedules independentes. Não trate a existência da branch como autorização para assumir o trabalho. Não exclua nem sobrescreva uma reserva desconhecida.
+- Para um teste entre sessões, confira que apenas uma iniciou o trabalho e a outra parou antes de editar. Após interrupção, confirme que a retomada preservou o SHA e o vínculo da PR. Registre falhas e evidências na #2 fora dos turnos de leitura.

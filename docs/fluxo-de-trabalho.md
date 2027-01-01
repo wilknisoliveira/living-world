@@ -75,11 +75,15 @@ Antes da ativação, teste a execução com o computador pessoal desligado, o am
 
 A [pesquisa](../.agents/skills/living-world-research/SKILL.md) atende uma proposta por vez na sessão solicitante. As skills versionadas em `.agents/skills/` podem ser invocadas manualmente. Sua presença no checkout não ativa agendamentos. As skills `aipartner-*` ficam disponíveis para uso manual. O agente implementador verifica o próprio diff e executa os testes com apoio do CI, sem subagente de revisão.
 
+Use os [prompts e critérios de verificação dos pilotos](pilotos-cloud.md) para conferir o ambiente de cada conversa antes de ativar a recorrência.
+
 ### Pilotos de leitura agendados
 
 No primeiro piloto, Scheduled criou uma conversa e a mensagem agendada foi concluída. O plugin GitHub leu as três issues do quadro e a documentação na branch de trabalho. A execução informou `No execution environment is selected for this turn.` Sem checkout ou `CODEX_THREAD_ID`, o piloto validou a consulta ao backlog. O turno não executou comandos no checkout.
 
 No segundo piloto, a execução agendada na conversa existente herdou o Cloud. O ambiente estava conectado e em execução. Em `/workspace/living-world`, Git confirmou a árvore de trabalho, a branch `docs/2-fluxo-de-trabalho` e a revisão `1cfb656`. O agente leu as instruções e o fluxo locais e encontrou as mesmas três issues pelo plugin, sem tarefas autorizadas. Para Delivery, prefira uma conversa dedicada já ligada ao ambiente. O piloto de escrita está registrado a seguir.
+
+Após o merge da [PR #5](https://github.com/wilknisoliveira/living-world/pull/5), um piloto agendado em leitura confirmou a revisão `c010c88` de `dev` e o vínculo da sessão da #2. Discovery encerrou sem propostas. Research reconheceu a cobertura da distribuição pela #3 e a dependência do objetivo do MVP. Maintenance conferiu as duas PRs integradas e identificou a falta de proteções, corrigida em seguida pelo PO/CTO. Delivery encerrou sem item autorizado e sem repetir trabalho concluído.
 
 ### Piloto de escrita
 
@@ -126,6 +130,12 @@ Crie a branch vinculada à issue a partir de `dev`. Use o número da issue e um 
 Abra a PR para `dev` com referência à issue, escopo, evidências de aceite, testes, limitações e nota de versão. Confira o diff e o CI do commit atual. Quando a mudança envolver NPCs, indique quais decisões exigem inferência e como chamadas, custo e latência variam com a população. Registre verificações indisponíveis. A ausência de CI impede o merge autônomo.
 
 Após o merge, marque a entrega como `status:integrated` e registre a PR. Uma issue de implantação com várias entregas permanece aberta até concluir seu checklist.
+
+### Proteções de branch
+
+O PO/CTO configurou os rulesets ativos [dev](https://github.com/wilknisoliveira/living-world/rules/31053848) e [main](https://github.com/wilknisoliveira/living-world/rules/31053921) com alvos exatos `refs/heads/dev` e `refs/heads/main`. Ambos exigem PR, branch atualizada e o check **Validar documentação e skills** do GitHub Actions. Bloqueiam exclusão e force push. A regra de `dev` também restringe a recriação da referência.
+
+O GitHub exige zero aprovações formais. Continue aplicando as [aprovações do PO/CTO](#autonomia-e-aprovação) por escopo e SHA. Para verificar as regras efetivas, consulte `GET /repos/wilknisoliveira/living-world/rules/branches/{branch}`. Verifique o resultado do check obrigatório na PR atual. A consulta administrativa de proteção clássica pode retornar 403 mesmo com acesso de leitura aos rulesets.
 
 ### Validação de documentação e skills
 
