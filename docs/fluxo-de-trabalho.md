@@ -35,8 +35,9 @@ O GitHub permite filtrar e exibir labels no quadro. Colunas aceitam seleção ú
 
 O PO/CTO ativou **Workflows → Statuses → Sync with issue status** no Project nº 1. O recurso está em prévia pública. A sincronização usa opções do campo **Status** com nomes correspondentes aos status das issues. Mover para Done pode fechar a issue e voltar para um status aberto pode reabri-la.
 
-- **Quadro → issue.** No teste da #1, mover o card de Backlog para Ready gerou um evento no Project e a issue permaneceu em Backlog. O quadro usa Ready e o repositório oferece Todo. Trate Ready como coluna visual. Para repetir o teste com nomes correspondentes, use Backlog e In progress ou configure Todo no quadro. Verifique o status da issue e restaure Backlog.
-- **Issue → quadro.** Alterar a #1 de Backlog para In progress e de volta gerou dois eventos `project_v2_item_status_changed` em `GET /repos/{owner}/{repo}/issues/{number}/timeline`. Esses eventos confirmam mudanças no Project. A integração atual não expõe os valores de destino por essa consulta.
+- **Configuração conferida pelo PO/CTO.** Colunas Backlog, Todo, In progress, In review e Done. Workflows de inclusão automática, fechamento, merge de PR e reabertura conferidos.
+- **Quadro → issue.** Após renomear Ready para Todo, mover a #1 de Backlog para Todo no quadro atualizou o status nativo. A API e a busca `project:wilknisoliveira/1 is:issue status:Todo` confirmaram a alteração.
+- **Issue → quadro.** Restaurar a #1 de Todo para Backlog pela API manteve a issue aberta e gerou um novo evento no Project. O teste anterior com In progress e retorno a Backlog também gerou eventos `project_v2_item_status_changed` em `GET /repos/{owner}/{repo}/issues/{number}/timeline`. Esses eventos confirmam mudanças no Project. A integração atual não expõe os valores de destino por essa consulta.
 - **Operação.** Busque `status:"In progress"` para o status nativo e `label:"status:ready"` para a fila autorizada. Atualize o status nativo por `PATCH /repos/{owner}/{repo}/issues/{number}` com o campo `status`. Atribuir uma pessoa pode gerar Todo e vincular uma PR pode gerar In progress ou In review. Nunca deduza autorização de implementação ou merge apenas da coluna, do status nativo ou do evento.
 
 A operação independe de leitura e escrita diretas nos campos do Project. Reavalie essa integração se o conector ganhar suporte. Reserve a intermediação pelo Actions como último recurso. O PO/CTO administra proteções de branch e permissões do repositório.
@@ -92,7 +93,7 @@ Após sucesso, crie uma tag por data como `v2026.12.30`, acrescentando `.1` para
 
 ## Histórico de decisões
 
-- **Piloto do quadro e da sessão.** A diferença entre Ready e Todo reforça o uso da label para aprovação. A rota direta permite ao proprietário retomar o trabalho sem criar um link de compartilhamento.
+- **Piloto do quadro e da sessão.** A sincronização nos dois sentidos foi validada com nomes correspondentes. Todo indica planejamento e a autorização continua explícita. A rota direta permite ao proprietário retomar o trabalho sem criar um link de compartilhamento.
 
 - **Integração nativa.** A limitação de acesso aos campos do Project é aceitável. Issues e labels sustentam a fila e as aprovações. O status nativo permite acompanhar o progresso sem depender de um intermediário.
 
