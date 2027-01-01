@@ -1,6 +1,6 @@
 # living-world
 
-Projeto greenfield em fase exploratória. O repositório ainda não contém código da aplicação, manifesto de dependências ou comandos de teste.
+Projeto greenfield em fase exploratória. O repositório ainda não contém código da aplicação, manifesto de dependências ou testes de aplicação.
 
 ## Objetivo
 
@@ -14,17 +14,27 @@ Projeto greenfield em fase exploratória. O repositório ainda não contém cód
 
 - [README.md](README.md) identifica o projeto.
 - [LICENSE](LICENSE) estabelece os termos de uso e distribuição.
+- [Fluxo de trabalho](docs/fluxo-de-trabalho.md) define autorizações, registro de decisões e entregas.
+
+## Como documentar para as próximas sessões
+
+- Mantenha `AGENTS.md` curto, com regras gerais e links para a fonte de cada decisão. Use o README para apresentar o projeto.
+- Escreva `docs/` para agentes que retomam o trabalho sem acesso à conversa. Use títulos pesquisáveis, termos exatos do código e regras curtas. Registre a decisão, quando se aplica, suas restrições e como verificar o resultado. Distinga hipóteses, decisões e comportamento validado.
+- A cada turno com uma decisão duradoura, atualize a seção pertinente no mesmo trabalho. Substitua instruções obsoletas e preserve edições alheias. Inclua justificativas, exemplos ou diagramas apenas quando resolverem uma ambiguidade operacional.
+- Coloque procedimentos reutilizáveis em `.agents/skills/<nome>/SKILL.md`. Referencie a regra em `docs/` em vez de duplicá-la.
+- Registre andamento, bloqueios e evidências na issue. Para mudanças no fluxo, atualize também o checklist de implantação enquanto estiver aberto.
 
 ## Estrutura
 
-- `.agents/skills/` contém as seis skills `aipartner-*` e seus modelos.
+- `.agents/skills/` contém as seis skills manuais `aipartner-*` e a [skill de Delivery](.agents/skills/living-world-delivery/SKILL.md).
+- Para validar documentação e skills, siga o [procedimento de CI](docs/fluxo-de-trabalho.md#validação-de-documentação-e-skills).
 
 ## Acesso ao GitHub no Codex
 
 - Prefira o plugin do GitHub como ferramenta principal de acesso ao GitHub.
 - Se uma operação não puder ser feita pelo plugin, tente usar a GitHub CLI (`gh`).
 - Para verificar o acesso, consulte o perfil autenticado pelo plugin e leia o `README.md` de `wilknisoliveira/living-world`.
-- Registre tarefas como issues desse repositório e acompanhe-as no Project **Living World** da conta `wilknisoliveira`. Confirme o vínculo com o quadro antes de informá-lo como concluído.
+- Registre tarefas e autorizações nas issues. Use as labels do [fluxo de trabalho](docs/fluxo-de-trabalho.md#fila-e-autorizações) e confira o vínculo visual com `repo:wilknisoliveira/living-world is:issue project:wilknisoliveira/1`. O status nativo pode mudar automaticamente e, sozinho, não constitui aprovação.
 - Se a operação continuar indisponível, informe a limitação e indique o que ficou pendente.
 
 ## Hipóteses para o protótipo (a validar)
