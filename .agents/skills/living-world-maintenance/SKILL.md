@@ -5,6 +5,9 @@ description: Inspecionar o estado operacional do Living World diariamente ou sob
 
 # Manutenção do fluxo
 
+Para leitura, use o checkout compartilhado sem criar worktree. Antes de qualquer escrita de arquivos, crie uma [worktree exclusiva desta execução](../../../docs/fluxo-de-trabalho.md#worktree-por-execução). Nunca escreva fora dela. Se não puder confirmar o isolamento, pare.
+
+
 Leia [AGENTS.md](../../../AGENTS.md), as leituras obrigatórias e as [regras de retomada](../../../docs/fluxo-de-trabalho.md#contexto-das-execuções-recorrentes). Confirme ambiente e revisão. Consulte o plugin GitHub primeiro e use `gh` para operações indisponíveis.
 
 1. Liste `repo:wilknisoliveira/living-world is:issue is:open` e `repo:wilknisoliveira/living-world is:pr is:open`. Confira paginação e itens fora do quadro com `-project:wilknisoliveira/1`. Compare labels operacionais e status observáveis com o [Kanban](../../../docs/fluxo-de-trabalho.md#kanban-nativo). Distinga divergência confirmada de campo inacessível.

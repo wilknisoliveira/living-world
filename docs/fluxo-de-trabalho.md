@@ -71,7 +71,7 @@ Para aprovar o merge pela sessão ou por decisão explícita registrada na PR, v
 | [Delivery](../.agents/skills/living-world-delivery/SKILL.md) | A cada 6 horas (4 ciclos por dia) | Retomar ou iniciar uma tarefa autorizada por vez |
 | [Maintenance](../.agents/skills/living-world-maintenance/SKILL.md) | Diária | Identificar falhas de CI, PRs paradas, bloqueios e divergências do quadro |
 
-Antes da ativação, teste a execução com o computador pessoal desligado, o ambiente selecionado, o checkout correto e as credenciais necessárias. Verifique se duas execuções concorrentes conseguem reservar uma única vez a mesma tarefa. Reutilize a branch e a PR existentes em novas tentativas. Um pedido direto na conversa pode antecipar o próximo ciclo. Ajuste a frequência conforme consumo, espera e volume de trabalho.
+Antes da ativação, confirme que a execução agendada na conversa certa acessa o Cloud, lê a revisão atual de dev e consulta a fila com as credenciais disponíveis. O estado do PC pessoal é irrelevante para esse teste. Verifique se duas execuções concorrentes conseguem reservar uma única vez a mesma tarefa. Reutilize a branch e a PR existentes em novas tentativas. Um pedido direto na conversa pode antecipar o próximo ciclo. Ajuste a frequência conforme consumo, espera e volume de trabalho.
 
 A [pesquisa](../.agents/skills/living-world-research/SKILL.md) atende uma proposta por vez na sessão solicitante. As skills versionadas em `.agents/skills/` podem ser invocadas manualmente. Sua presença no checkout não ativa agendamentos. As skills `aipartner-*` ficam disponíveis para uso manual. O agente implementador verifica o próprio diff e executa os testes com apoio do CI, sem subagente de revisão.
 
@@ -123,6 +123,18 @@ Na [implementação pública do Codex](https://github.com/openai/codex/blob/cfbd
 
 Referências: [Schedules](https://learn.chatgpt.com/docs/automations#schedule-a-task-inside-a-chat), [comandos do app](https://learn.chatgpt.com/docs/reference/slash-commands), [configuração](https://learn.chatgpt.com/docs/config-file/config-reference), [App Server](https://learn.chatgpt.com/docs/app-server#trigger-thread-compaction).
 
+## Worktree por execução
+
+Considere o environment e o checkout potencialmente compartilhados. IDs de instância diferentes ou uma branch local igual não demonstram isolamento. A regra vale para trabalho manual e agendado, inclusive retomadas. É uma instrução operacional, sem bloqueio pelo sistema de arquivos.
+
+1. Para leitura, use `git --no-optional-locks status -sb`, `git ls-remote`, `git show` ou o plugin na revisão verificada. Não crie worktree para consultas. Nunca troque a branch, faça pull, limpe ou edite o checkout inicial.
+2. Para escrita autorizada, confirme a reserva da issue e a origem do trabalho. Determine o SHA remoto de `dev` para início ou da branch da entrega para retomada. Se necessário, obtenha o objeto com `git fetch --no-write-fetch-head origin <SHA>`. A administração interna do Git usa metadados compartilhados. Não manipule esses arquivos diretamente.
+3. Escolha um caminho irmão único e inexistente e uma branch local exclusiva. Execute `git worktree add -b <branch-local-exclusiva> <caminho-novo> <SHA>`. Entre nessa raiz. Confira `pwd -P`, `git rev-parse --show-toplevel`, HEAD e estado limpo antes de escrever. Se houver conflito de caminho ou branch, não force nem use uma árvore existente.
+4. Execute comandos, edições, geração de arquivos, dependências, caches, temporários e testes somente na worktree criada nesta execução. Configure diretórios de saída internos e confira os destinos reais, inclusive links simbólicos. Se a ferramenta escrever fora dela, pare. Não contorne o isolamento editando arquivos pelo plugin ou API. Consultas e registros autorizados em issues e PRs continuam sujeitos ao escopo da rotina.
+5. Confira novamente o SHA remoto e a responsabilidade pela tarefa. Publique com push normal de `HEAD:refs/heads/<branch-da-entrega>`, preservando a PR em retomadas. Em divergência, pare sem sobrescrever. Remova apenas sua própria worktree após confirmar publicação e árvore limpa, sem forçar. Preserve pendências e informe o caminho se houver falha.
+
+Worktrees separam arquivos e índices. Duas execuções ainda podem escolher a mesma issue. A reserva e a verificação das PRs continuam necessárias.
+
 ## Branches e pull requests
 
 Crie a branch vinculada à issue a partir de `dev`. Use o número da issue e um resumo, por exemplo `feat/42-fome` ou `fix/53-duplicacao`. Também são válidos `docs/`, `refactor/` e `chore/`. Reserve `hotfix/` para correções urgentes de produção e reincorpore a correção à `dev`. A primeira branch documental parte de `main`, única branch disponível na abertura da #2.
@@ -139,10 +151,10 @@ O GitHub exige zero aprovações formais. Continue aplicando as [aprovações do
 
 ### Validação de documentação e skills
 
-O [workflow](../.github/workflows/docs.yml) roda em PRs para `dev` e `main`, inclusive em rascunhos, com leitura do conteúdo. Para reproduzir na raiz do checkout com Python 3.12 e a referência da base atualizada, use um ambiente virtual fora da árvore e execute os comandos abaixo. Substitua `origin/dev` pela base efetiva da PR.
+O [workflow](../.github/workflows/docs.yml) roda em PRs para `dev` e `main`, inclusive em rascunhos, com leitura do conteúdo. Para reproduzir na raiz da worktree exclusiva com Python 3.12 e a referência da base atualizada, use um ambiente virtual dentro dessa worktree e execute os comandos abaixo. Substitua `origin/dev` pela base efetiva da PR.
 
 ```sh
-python -m pip install -r scripts/requirements-ci.txt
+python -m pip install --no-cache-dir -r scripts/requirements-ci.txt
 python scripts/check_docs.py
 git diff --check origin/dev...HEAD
 git diff --check
