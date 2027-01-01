@@ -5,6 +5,9 @@ description: Investigar uma proposta ou issue específica do Living World para e
 
 # Pesquisa de uma proposta
 
+Para leitura, use o checkout compartilhado sem criar worktree. Antes de qualquer escrita de arquivos, crie uma [worktree exclusiva desta execução](../../../docs/fluxo-de-trabalho.md#worktree-por-execução). Nunca escreva fora dela. Se não puder confirmar o isolamento, pare.
+
+
 Use na sessão que solicitou a investigação. Receba a issue ou a pergunta de Discovery, Delivery ou do PO/CTO e respeite o modo de leitura ou escrita da chamada.
 
 1. Consulte [AGENTS.md](../../../AGENTS.md), as leituras obrigatórias e a [regra de registro](../../../docs/fluxo-de-trabalho.md#como-manter-o-registro). Confirme a revisão analisada. Leia a issue, discussões relacionadas e PRs pelo plugin GitHub ou, se indisponível, por `gh`.

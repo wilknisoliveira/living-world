@@ -16,6 +16,10 @@ Projeto greenfield em fase exploratória. O repositório ainda não contém cód
 - [LICENSE](LICENSE) estabelece os termos de uso e distribuição.
 - [Fluxo de trabalho](docs/fluxo-de-trabalho.md) define autorizações, registro de decisões e entregas.
 
+## Isolamento de escrita
+
+Trate o checkout inicial como compartilhado e somente leitura. Antes de criar, editar ou excluir qualquer arquivo, crie uma nova worktree Git exclusiva desta execução e confirme sua raiz. Toda escrita de arquivos fica dentro dela, inclusive em uso manual, scripts e testes. Nunca reutilize a worktree de outra execução. Sem isolamento verificável, pare. Siga o [procedimento de worktrees](docs/fluxo-de-trabalho.md#worktree-por-execução).
+
 ## Como documentar para as próximas sessões
 
 - Mantenha `AGENTS.md` curto, com regras gerais e links para a fonte de cada decisão. Use o README para apresentar o projeto.
