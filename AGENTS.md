@@ -1,6 +1,6 @@
 # living-world
 
-Projeto greenfield em fase exploratória. O repositório ainda não contém código da aplicação, manifesto de dependências ou comandos de teste.
+Projeto greenfield em fase exploratória. O repositório ainda não contém código da aplicação, manifesto de dependências ou testes de aplicação.
 
 ## Objetivo
 
@@ -26,7 +26,8 @@ Projeto greenfield em fase exploratória. O repositório ainda não contém cód
 
 ## Estrutura
 
-- `.agents/skills/` contém as seis skills `aipartner-*` e seus modelos.
+- `.agents/skills/` contém as seis skills manuais `aipartner-*` e a [skill de Delivery](.agents/skills/living-world-delivery/SKILL.md).
+- Para validar documentação e skills, siga o [procedimento de CI](docs/fluxo-de-trabalho.md#validação-de-documentação-e-skills).
 
 ## Acesso ao GitHub no Codex
 

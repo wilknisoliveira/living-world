@@ -90,7 +90,10 @@ def main():
     skills = [p / "SKILL.md" for p in SKILLS.iterdir() if p.is_dir()]
     if not skills:
         error(SKILLS, "nenhuma skill encontrada")
-    files = {AGENTS, ROOT / "README.md", *skills, *SKILLS.rglob("*.md"), *(ROOT / "docs").rglob("*.md")}
+    files = {
+        AGENTS, ROOT / "README.md", *skills, *SKILLS.rglob("*.md"),
+        *(ROOT / "docs").rglob("*.md"), *(ROOT / ".github").rglob("*.md"),
+    }
     for path in sorted(files):
         if not path.is_file() or not path.resolve().is_relative_to(ROOT):
             error(path, "arquivo ausente ou fora do repositório")

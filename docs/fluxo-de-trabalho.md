@@ -8,7 +8,7 @@ Este documento registra as regras acordadas. A [issue de implantação #2](https
 
 Ao fim de cada turno que alterar uma decisão sobre o fluxo, atualize a seção correspondente e registre a razão de mudanças relevantes no histórico abaixo. Atualize também o checklist da #2 enquanto estiver aberta. Releia a issue antes de editar, preserve alterações alheias e vincule evidências de execução. Marque uma integração como concluída depois de testá-la.
 
-Cada tarefa tem uma issue com objetivo, contexto, pesquisa resumida, critérios de aceite, dependências, nível de autonomia e decisões pendentes. Registre nela o resultado, a PR e as verificações realizadas. Uma nova sessão deve conseguir retomar o trabalho por esses registros. Decisões arquiteturais duradouras merecem um registro próprio ligado à issue.
+Os modelos de [issue](../.github/ISSUE_TEMPLATE/tarefa.md) e [PR](../.github/pull_request_template.md) ficam em `.github/`. A exibição automática pelo GitHub depende da presença na branch padrão. Cada tarefa tem uma issue com objetivo, contexto, pesquisa resumida, critérios de aceite, dependências, nível de autonomia e decisões pendentes. Registre nela o resultado, a PR e as verificações realizadas. Uma nova sessão deve conseguir retomar o trabalho por esses registros. Decisões arquiteturais duradouras merecem um registro próprio ligado à issue.
 
 ## Fila e autorizações
 
@@ -79,7 +79,15 @@ Versione as rotinas de descoberta, pesquisa, entrega e manutenção em `.agents/
 
 No primeiro piloto, Scheduled criou uma conversa e a mensagem agendada foi concluída. O plugin GitHub leu as três issues do quadro e a documentação na branch de trabalho. A execução informou `No execution environment is selected for this turn.` Sem checkout ou `CODEX_THREAD_ID`, o piloto validou a consulta ao backlog. O turno não executou comandos no checkout.
 
-No segundo piloto, a execução agendada na conversa existente herdou o Cloud. O ambiente estava conectado e em execução. Em `/workspace/living-world`, Git confirmou a árvore de trabalho, a branch `docs/2-fluxo-de-trabalho` e a revisão `1cfb656`. O agente leu as instruções e o fluxo locais e encontrou as mesmas três issues pelo plugin, sem tarefas autorizadas. Para Delivery, prefira uma conversa dedicada já ligada ao ambiente. Ainda faltam os testes de escrita, validação, push, PR, retomada e concorrência.
+No segundo piloto, a execução agendada na conversa existente herdou o Cloud. O ambiente estava conectado e em execução. Em `/workspace/living-world`, Git confirmou a árvore de trabalho, a branch `docs/2-fluxo-de-trabalho` e a revisão `1cfb656`. O agente leu as instruções e o fluxo locais e encontrou as mesmas três issues pelo plugin, sem tarefas autorizadas. Para Delivery, prefira uma conversa dedicada já ligada ao ambiente. O piloto de escrita está registrado a seguir.
+
+### Piloto de escrita
+
+Na conversa existente, a execução confirmou que o link derivado de `CODEX_THREAD_ID` coincidia com o da #2, publicou a [skill de Delivery](../.agents/skills/living-world-delivery/SKILL.md) no commit `e094e5a` e abriu a [PR #4](https://github.com/wilknisoliveira/living-world/pull/4) para `dev`. O teste usou autorização pela sessão e terminou sem merge. A atualização posterior da mesma branch reutilizou a PR.
+
+Um teste local com dois clones e commits divergentes para a mesma branch aceitou um push e rejeitou o outro. Um terceiro clone recuperou o commit publicado. Isso não evita trabalho duplicado antes do push. Ainda falta validar a reserva concorrente da issue e a retomada após falha entre execuções Cloud.
+
+### Repetição do piloto de leitura
 
 A seleção `inherited` sem detalhes do ambiente é inconclusiva. Se Runs estiver vazio, confira a mensagem agendada e a resposta no histórico da conversa. [Relato semelhante no Codex](https://github.com/openai/codex/issues/69036).
 
@@ -118,6 +126,20 @@ Crie a branch vinculada à issue a partir de `dev`. Use o número da issue e um 
 Abra a PR para `dev` com referência à issue, escopo, evidências de aceite, testes, limitações e nota de versão. Confira o diff e o CI do commit atual. Quando a mudança envolver NPCs, indique quais decisões exigem inferência e como chamadas, custo e latência variam com a população. Registre verificações indisponíveis. A ausência de CI impede o merge autônomo.
 
 Após o merge, marque a entrega como `status:integrated` e registre a PR. Uma issue de implantação com várias entregas permanece aberta até concluir seu checklist.
+
+### Validação de documentação e skills
+
+O [workflow](../.github/workflows/docs.yml) roda em PRs para `dev` e `main`, inclusive em rascunhos, com leitura do conteúdo. Para reproduzir na raiz do checkout com Python 3.12 e a referência da base atualizada, use um ambiente virtual fora da árvore e execute os comandos abaixo. Substitua `origin/dev` pela base efetiva da PR.
+
+```sh
+python -m pip install -r scripts/requirements-ci.txt
+python scripts/check_docs.py
+git diff --check origin/dev...HEAD
+git diff --check
+git diff --cached --check
+```
+
+O [validador](../scripts/check_docs.py) confere frontmatter YAML, nome, descrição e corpo das skills, leituras obrigatórias em AGENTS.md e links Markdown locais em AGENTS.md, README.md, docs, .github e skills. A verificação de âncoras cobre os títulos Markdown usados pelo projeto. URLs externas e testes da aplicação ficam fora dessa verificação. Antes de integrar, confira o resultado de **Validar documentação e skills** no SHA atual da PR.
 
 ## Publicação futura
 
