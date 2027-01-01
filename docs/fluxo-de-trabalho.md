@@ -68,7 +68,7 @@ Para aprovar o merge pela sessão ou por decisão explícita registrada na PR, v
 | Rotina | Frequência inicial | Resultado esperado |
 | --- | --- | --- |
 | [Discovery](../.agents/skills/living-world-discovery/SKILL.md) | Diária | Zero a duas propostas fundamentadas |
-| [Delivery](../.agents/skills/living-world-delivery/SKILL.md) | A cada 4 horas | Retomar ou iniciar uma tarefa autorizada por vez |
+| [Delivery](../.agents/skills/living-world-delivery/SKILL.md) | A cada 6 horas (4 ciclos por dia) | Retomar ou iniciar uma tarefa autorizada por vez |
 | [Maintenance](../.agents/skills/living-world-maintenance/SKILL.md) | Diária | Identificar falhas de CI, PRs paradas, bloqueios e divergências do quadro |
 
 Antes da ativação, teste a execução com o computador pessoal desligado, o ambiente selecionado, o checkout correto e as credenciais necessárias. Verifique se duas execuções concorrentes conseguem reservar uma única vez a mesma tarefa. Reutilize a branch e a PR existentes em novas tentativas. Um pedido direto na conversa pode antecipar o próximo ciclo. Ajuste a frequência conforme consumo, espera e volume de trabalho.
@@ -161,6 +161,8 @@ Após sucesso, crie uma tag por data como `v2026.12.30`, acrescentando `.1` para
 
 ## Histórico de decisões
 
+- **Cadência do Delivery.** O PO/CTO definiu seis horas entre inícios agendados para reduzir a disputa de capacidade com sessões manuais. O intervalo deixa margem sobre a janela de cinco horas observada pelo PO/CTO. O consumo de outras sessões e os limites do plano podem afetar a disponibilidade. Confira o uso real antes de ajustar novamente.
+
 - **Contexto das rotinas.** O PO/CTO aprovou uma conversa por rotina com compactação nativa. Evitar ajustes percentuais no repositório preserva as configurações de quem trabalha manualmente.
 
 - **Continuidade do Delivery.** O segundo piloto comprovou o acesso ao checkout na mesma conversa. Recuperar o estado pelo GitHub a cada ciclo reduz a dependência de instruções antigas e permite trocar de conversa.
@@ -171,4 +173,4 @@ Após sucesso, crie uma tag por data como `v2026.12.30`, acrescentando `.1` para
 
 - **Documentação para agentes.** A fonte de cada decisão deve permitir a retomada sem reler a conversa. Siga as [regras de documentação](../AGENTS.md#como-documentar-para-as-próximas-sessões) para distribuir instruções, procedimentos e evidências.
 
-- **Abertura da #2.** O projeto adotou o Codex Cloud para operar sem depender do PC pessoal. A cadência de Delivery começa em quatro horas para avaliar consumo e tempo de espera. A publicação automática ficou adiada até definir o produto e o que será distribuído.
+- **Abertura da #2.** O projeto adotou o Codex Cloud para operar sem depender do PC pessoal. A publicação automática ficou adiada até definir o produto e o que será distribuído.
