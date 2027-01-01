@@ -65,4 +65,6 @@ Use somente com autorização explícita do responsável pela #2. O teste é uma
 
 Cada conversa informa a linha de tentativa, o resultado e o SHA observado. Se a reserva já estiver ativa no início, apenas informe o bloqueio. Retire somente sua worktree limpa. O coordenador confirma o fim dos dois turnos, identifica o vencedor, verifica o SHA, libera uma única vez e registra o resultado. Dois turnos sem sobreposição demonstram bloqueio sequencial, não concorrência simultânea.
 
-No teste com dois processos do mesmo Cloud na #2, o GitHub aceitou uma reserva, uma única recuperação concorrente e a liberação. O SHA anterior foi recusado na verificação e a referência ficou livre. A validação de sessões distintas continua separada.
+No teste com dois processos do mesmo Cloud na #2, o GitHub aceitou uma reserva, uma única recuperação concorrente e a liberação. O SHA anterior foi recusado na verificação e a referência ficou livre.
+
+No ensaio da revisão `404dbbc`, os turnos manuais de Delivery e Discovery se sobrepuseram por 46 segundos. Delivery publicou a reserva `04606a0` da #2. Discovery observou esse SHA ativo e parou antes de publicar. Após os dois turnos, o coordenador confirmou a transição única de `5901635` (livre) para `04606a0` (ativa), liberou a reserva e confirmou `8bb4f06` (livre). O ensaio comprova parada diante de reserva ativa em outra sessão. Não houve dois pushes simultâneos entre essas conversas nem disparo agendado.
