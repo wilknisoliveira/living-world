@@ -91,13 +91,15 @@ Use uma execução única antes de ativar rotinas recorrentes. Registre o result
 
 ### Contexto das execuções recorrentes
 
+Use uma conversa permanente dedicada por rotina, vinculada ao ambiente Cloud do Living World. Agende dentro da conversa existente. Ao substituir uma conversa, pause a rotina antiga, valide o checkout e recupere a tarefa em andamento pelo GitHub antes de reativar a rotina. Preserve a possibilidade de trabalho manual.
+
 Inclua no prompt salvo de cada rotina seu objetivo, o repositório, a fonte de autorização, o caminho das instruções e a condição de parada. Uma conversa existente reaproveita contexto. Trate o histórico como auxiliar, pois a compactação pode resumir instruções antigas.
 
 1. **Início e retomada.** Confirme ambiente, revisão e estado da árvore. Releia `AGENTS.md`, a seção aplicável deste fluxo e a skill da rotina na revisão aprovada. Consulte a fila atual, a issue, a aprovação, a branch e a PR. Valide novamente o escopo após interrupção ou compactação. Sem tarefa elegível, encerre.
 2. **Durante.** Limite as consultas ao necessário. Ao concluir uma etapa persistente, registre o progresso autorizado na issue ou PR. Evite carregar logs completos na conversa.
 3. **Fim.** Para execuções com escrita autorizada, atualize o registro da tarefa com issue, branch, revisão, PR, verificações, bloqueio e próximo passo. Em leitura, devolva apenas o relatório. Preserve a aprovação original e sinalize mudanças de escopo.
 
-**Compactação em avaliação.** Mantenha a compactação automática padrão no Cloud. O comando interativo `/compact` e o método `thread/compact/start` do App Server são controles de interfaces distintas. A opção `model_post_turn_compact_threshold_percent` é reconhecida pela CLI. Seu efeito sobre Schedules no Cloud continua sem validação. Não dependa de uma chamada a Compact no texto da rotina.
+**Compactação nativa aprovada.** Mantenha a compactação automática padrão no Cloud. O comando interativo `/compact` e o método `thread/compact/start` do App Server são controles de interfaces distintas. A opção `model_post_turn_compact_threshold_percent` é reconhecida pela CLI. Seu efeito sobre Schedules no Cloud continua sem validação. Não dependa de uma chamada a Compact no texto da rotina.
 
 Na [implementação pública do Codex](https://github.com/openai/codex/blob/cfbdbdcc4a6308425c91e70d30fca332f1bdd530/codex-rs/core/src/session/turn.rs#L1114-L1144), o percentual é avaliado após a resposta final de um turno elegível, com resumo automático habilitado, sem cancelamento ou entrada pendente. O padrão do código é 0 (desligado para esse gatilho). De 1 a 100, compare a [ocupação do contexto ativo](https://github.com/openai/codex/blob/cfbdbdcc4a6308425c91e70d30fca332f1bdd530/codex-rs/core/src/session/context_window.rs#L164-L176) com o percentual da janela. Outros limites de tokens ou um resumo assíncrono pronto podem antecipar a compactação.
 
@@ -105,7 +107,7 @@ Na [implementação pública do Codex](https://github.com/openai/codex/blob/cfbd
 
 **Primeiro resultado isolado.** O PO/CTO confirmou a recuperação da regra de resposta, da tarefa concluída, da próxima tarefa e das duas decisões com seus respectivos estados. O ambiente apareceu em `starting`. Ainda é preciso aguardar a inicialização e verificar o checkout no turno agendado. Os dados fictícios não representam decisões do projeto.
 
-**Teste isolado.** Use uma conversa descartável no mesmo tipo de ambiente, sem dados reais nem acesso de escrita ao projeto. No primeiro turno, defina uma regra de resposta, um marcador aleatório para a tarefa A concluída e outro para a B pendente. Guarde os valores esperados fora do chat. Execute `/compact` após a resposta e confira a conclusão. No próximo turno agendado, peça a regra e os marcadores sem repetir os valores, confirme o checkout e verifique se a tarefa A permaneceu encerrada. Compare com um controle sem compactação. Registre omissões, tempo e consumo quando disponíveis. Repetir após vários ciclos antes de automatizar. Um teste manual valida retenção, não o disparo automático.
+**Teste isolado opcional.** A avaliação de percentuais e de retenção após várias compactações não bloqueia Delivery. Use uma conversa descartável no mesmo tipo de ambiente, sem dados reais nem acesso de escrita ao projeto. No primeiro turno, defina uma regra de resposta, um marcador aleatório para a tarefa A concluída e outro para a B pendente. Guarde os valores esperados fora do chat. Execute `/compact` após a resposta e confira a conclusão. No próximo turno agendado, peça a regra e os marcadores sem repetir os valores, confirme o checkout e verifique se a tarefa A permaneceu encerrada. Compare com um controle sem compactação. Registre omissões, tempo e consumo quando disponíveis. Repetir após vários ciclos antes de automatizar. Um teste manual valida retenção, não o disparo automático.
 
 Referências: [Schedules](https://learn.chatgpt.com/docs/automations#schedule-a-task-inside-a-chat), [comandos do app](https://learn.chatgpt.com/docs/reference/slash-commands), [configuração](https://learn.chatgpt.com/docs/config-file/config-reference), [App Server](https://learn.chatgpt.com/docs/app-server#trigger-thread-compaction).
 
@@ -126,6 +128,8 @@ A proposta é uma janela diária de madrugada pelo GitHub Actions, inicialmente 
 Após sucesso, crie uma tag por data como `v2026.12.30`, acrescentando `.1` para a segunda publicação do dia. Gere uma GitHub Release com novidades, correções, melhorias, links para PRs e indicação das entregas autônomas. Vincule a versão e marque as issues publicadas com `status:released`. Sem mudanças, encerre sem gerar versão.
 
 ## Histórico de decisões
+
+- **Contexto das rotinas.** O PO/CTO aprovou uma conversa por rotina com compactação nativa. Evitar ajustes percentuais no repositório preserva as configurações de quem trabalha manualmente.
 
 - **Continuidade do Delivery.** O segundo piloto comprovou o acesso ao checkout na mesma conversa. Recuperar o estado pelo GitHub a cada ciclo reduz a dependência de instruções antigas e permite trocar de conversa.
 
