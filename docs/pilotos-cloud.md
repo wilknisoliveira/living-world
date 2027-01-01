@@ -14,6 +14,12 @@ Execute um único piloto em leitura de wilknisoliveira/living-world. Aguarde o C
 - **Delivery** — Execute `.agents/skills/living-world-delivery/SKILL.md` até identificar a próxima ação permitida. Confira autorização por sessão ou histórico de `status:ready`, responsável, branch, PR e SHA. Sem tarefa autorizada, encerre. Não reserve trabalho neste piloto.
 - **Maintenance** — Execute `.agents/skills/living-world-maintenance/SKILL.md`. Compare Project, issues, PRs, CI do SHA atual e regras efetivas de dev e main. Separe bloqueios observados de consultas indisponíveis e indique quem pode resolver cada um.
 
+## Conferência antes da recorrência
+
+Após os pilotos, confira se já existe uma rotina ativa para a mesma função. Para Delivery, use uma única recorrência `RRULE:FREQ=HOURLY;INTERVAL=6` na conversa dedicada. Verifique quatro inícios em 24 horas, com seis horas entre eles, inclusive na virada do dia. Um exemplo com início à meia-noite é 00h, 06h, 12h e 18h no fuso escolhido. A frequência vale para o agendamento. Pedidos manuais continuam disponíveis.
+
+Os prompts de leitura acima servem apenas para o piloto. Ao ativar a rotina, mantenha as condições de autorização e parada da skill na revisão aprovada de `dev`. Confira se a execução anterior terminou antes de assumir trabalho.
+
 ## Retomada e concorrência
 
 - Antes do teste, registre fora do checkout a issue, branch, SHA e PR esperados. Em outra execução, recupere os dados pelo GitHub. Compare o resultado sem criar uma segunda PR. Se a PR já foi integrada, considere apenas o escopo entregue.
