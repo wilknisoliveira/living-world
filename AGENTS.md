@@ -2,6 +2,14 @@
 
 Projeto greenfield em fase exploratória. O repositório ainda não contém código da aplicação, manifesto de dependências ou testes de aplicação.
 
+## Início de sessão
+
+Antes da primeira resposta de conteúdo sobre o Living World, inclusive em discussão de produto sem código, siga estes passos. Repita ao retomar após interrupção ou compactação.
+
+1. Confirme o repositório, a branch e o HEAD do checkout inicial sem alterá-lo. Obtenha o SHA atual de `refs/heads/dev` com `git ls-remote origin refs/heads/dev` ou pelo plugin GitHub. A branch local e `origin/dev` podem estar defasadas.
+2. Leia uma vez o `AGENTS.md` e as leituras obrigatórias no SHA remoto confirmado, pelo plugin com `ref=<SHA>` ou `git show <SHA>:<caminho>`. Consulte a skill aplicável nessa revisão. Se não puder confirmar a revisão, informe a limitação e não assuma tarefas nem escreva. Não sincronize o checkout compartilhado para obter contexto.
+3. Para pedidos manuais, procure no GitHub a issue correspondente pelo objetivo, mesmo sem número no pedido. Verifique escopo, restrições e responsável antes de agir. Siga a [entrada e continuidade](docs/fluxo-de-trabalho.md#entrada-e-continuidade) da revisão confirmada. Informe brevemente a issue encontrada e o SHA de dev consultado.
+
 ## Objetivo
 
 - Explorar um jogo sandbox em que NPCs autônomos usam modelos de linguagem (LLMs) para tomar decisões.
@@ -26,7 +34,7 @@ Confira as [restrições de início manual](docs/fluxo-de-trabalho.md#responsabi
 
 ## Reserva antes de implementar
 
-Em implementações manuais e agendadas, siga a [skill de Delivery](.agents/skills/living-world-delivery/SKILL.md) e a [reserva por issue](docs/pilotos-cloud.md#reserva-por-issue). Consulte a ativação na #2. O protocolo em avaliação só pode ser exercitado em ensaios autorizados. Para pedidos manuais fora do ensaio, confira a responsabilidade antes de editar e interrompa em caso de disputa.
+Em implementações manuais e agendadas, siga a [skill de Delivery](.agents/skills/living-world-delivery/SKILL.md) e a [reserva por issue](docs/pilotos-cloud.md#reserva-por-issue). Consulte a ativação na #2. Com C2 ativo, reserve antes de implementar, inclusive em sessão manual. Em caso de disputa, pare.
 
 ## Entregas em vários turnos
 
