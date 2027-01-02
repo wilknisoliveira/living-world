@@ -26,7 +26,7 @@ Não crie worktree nem escreva arquivos neste piloto. Execute um único piloto e
 
 ## Conferência antes da recorrência
 
-Após os pilotos, confira se já existe uma rotina ativa para a mesma função. Para Delivery, use uma única recorrência `RRULE:FREQ=HOURLY;INTERVAL=6` na conversa dedicada. Verifique quatro inícios em 24 horas, com seis horas entre eles, inclusive na virada do dia. Um exemplo com início à meia-noite é 00h, 06h, 12h e 18h no fuso escolhido. A frequência vale para o agendamento. Pedidos manuais continuam disponíveis.
+Após os pilotos, confira se já existe uma rotina ativa para a mesma função. Para Delivery, use uma única recorrência `RRULE:FREQ=DAILY;BYHOUR=0,6,12,18;BYMINUTE=0;BYSECOND=0` em `America/Sao_Paulo` na conversa dedicada. Verifique quatro inícios em 24 horas, com seis horas entre eles, inclusive na virada do dia. Um exemplo com início à meia-noite é 00h, 06h, 12h e 18h no fuso escolhido. A frequência vale para o agendamento. Pedidos manuais continuam disponíveis.
 
 Os prompts de leitura acima servem apenas para o piloto. Ao ativar a rotina, mantenha as condições de autorização e parada da skill na revisão aprovada de `dev`. Confira se a execução anterior terminou antes de assumir trabalho.
 

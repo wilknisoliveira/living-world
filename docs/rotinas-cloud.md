@@ -1,6 +1,6 @@
 # Prompts para as conversas permanentes
 
-Crie uma Schedule na conversa existente de cada rotina. Combine o bloco comum e o bloco da função. Antes de salvar, verifique se já existe uma recorrência para evitar duplicação. Confira o primeiro resultado no histórico da conversa. Os prompts não ativam Schedules por conta própria.
+Crie uma Schedule na conversa existente de cada rotina. Combine o bloco comum e o bloco da função. Antes de salvar, verifique se já existe uma recorrência para evitar duplicação. Confira o primeiro resultado no histórico da conversa. Os prompts não ativam Schedules por conta própria. Acrescente ao final a restrição de leitura da rotina conforme as [liberações](operacao.md#liberações). Para Discovery e Delivery, exija liberação explícita de escrita pelo PO/CTO na #2 para a função correspondente. Maintenance permanece em leitura.
 
 ## Bloco comum
 

@@ -29,9 +29,15 @@ A issue é a fonte de verdade. O Project nº 1 de `wilknisoliveira` organiza as 
 | `status:integrated` | Mudança incorporada à dev | Done se o aceite da issue estiver completo |
 | `status:released` | Publicação verificada e versão registrada | Done |
 
+### Responsabilidade e início manual
+
+Antes de pesquisar, assumir ou retomar, verifique o escopo, a sessão responsável e as restrições na issue. `source:manual` indica origem. Uma instrução explícita de início exclusivo pelo PO/CTO prevalece sobre prioridade, label, coluna, dependência ou autorização genérica da rotina. Na [#10](https://github.com/wilknisoliveira/living-world/issues/10), somente o pedido direto de wilknisoliveira em sessão manual inicia o trabalho. Rotinas podem ler para detectar cobertura e dependências. Não pesquisar, propor, assumir, retomar ou atualizar esse item por automação.
+
+Consultar a #2 para verificar ativação não transfere a tarefa. Só retome trabalho da própria rotina com escopo vigente ou repasse explícito e permitido. Se faltar comprovação, pare. Um pedido e uma label para a mesma entrega representam uma única autorização. Reconfira sessão, reserva, branch e PR antes de agir.
+
 ## Kanban nativo
 
-O GitHub permite filtrar e exibir labels no quadro. Colunas aceitam seleção única ou iteração. O agrupamento por labels é indisponível. Salve visões para decisões (`label:"needs:po","needs:cto"`), fila (`label:"status:ready"`) e revisão (`label:"status:review"`). Verifique a inclusão automática para o repositório com filtro `is:issue`.
+O GitHub permite filtrar e exibir labels no quadro. Colunas aceitam seleção única ou iteração. O agrupamento por labels é indisponível. Use as [visões operacionais](operacao.md#visões-do-project). Verifique a inclusão automática para o repositório com filtro `is:issue`.
 
 O PO/CTO ativou **Workflows → Statuses → Sync with issue status** no Project nº 1. O recurso está em prévia pública. A sincronização usa opções do campo **Status** com nomes correspondentes aos status das issues. Mover para Done pode fechar a issue e voltar para um status aberto pode reabri-la.
 
@@ -49,17 +55,17 @@ Referências: [quadro](https://docs.github.com/en/issues/planning-and-tracking-w
 1. **Pedido manual.** O PO/CTO abre uma issue ou descreve o pedido em uma conversa. O Codex procura trabalho equivalente, cria ou aproveita a issue, faz a pesquisa e propõe critérios de aceite. A triagem deve identificar também issues abertas diretamente no GitHub.
 2. **Descoberta diária.** O Codex consulta a direção aprovada, o repositório, o quadro, issues, PRs e falhas de CI. Aplique os [critérios de Discovery](../.agents/skills/living-world-discovery/SKILL.md). Exija direção aprovada, evidência de impacto atual e ausência de cobertura nas issues, inclusive subtarefas com outro título. Sem acesso suficiente ao backlog, encerre sem propor. Enquanto o núcleo do produto estiver indefinido, suspenda sugestões de produto e limite a análise a problemas comprovados no trabalho autorizado. Zero propostas é um resultado válido. O limite diário é de duas.
 3. **Conversa privada.** Use o título `[#<número>] <assunto>`. O PO/CTO autorizou a publicação do endereço direto da sessão de trabalho na issue pública. Use `[Abrir sessão no Codex](https://chatgpt.com/local/<CODEX_THREAD_ID>)` com o ID da conversa responsável pela tarefa. O proprietário validou a reabertura da #2. Preserve o vínculo principal ao executar triagens e pilotos. Não gere links de compartilhamento. Se o ID não estiver disponível, use a referência à issue no título e deixe a URL pendente.
-4. **Autorização.** O PO/CTO pode pedir a implementação na sessão ou aplicar `status:ready` na issue, inclusive pelo card. Registre a decisão e o escopo. O Codex só pode marcar uma tarefa como pronta por conta própria nos níveis que permitem implementação autônoma. Reavalie o escopo se a issue mudar. A aprovação do merge segue a tabela abaixo.
+4. **Autorização.** O PO/CTO pode pedir a implementação na sessão ou aplicar `status:ready` na issue, inclusive pelo card. Registre a decisão e o escopo. Antes de marcar uma tarefa como pronta, confirme que o nível permite implementação autônoma e que não há restrição adicional de início ou piloto pendente de aprovação. Reavalie o escopo se a issue mudar. A aprovação do merge segue a tabela abaixo.
 
 ## Autonomia e aprovação
 
 | Nível | Exemplos | Implementação | Merge em `dev` |
 | --- | --- | --- | --- |
-| 1 | Documentação rotineira, testes, correção localizada reproduzível, feature básica já prevista no escopo aprovado | Autônoma | Automático após CI e aceite |
+| 1 | Documentação rotineira, testes, correção localizada reproduzível, feature básica já prevista no escopo aprovado | Autônoma | Após habilitação de merge autônomo, CI e aceite |
 | 2 | Feature dentro da direção aprovada com mudança perceptível de comportamento, visual ou regras | Autônoma | PO/CTO aprova a entrega |
 | 3 | Direção de produto, stack, arquitetura, persistência, custos de LLM, serviços pagos, permissões e políticas de automação ou deploy | PO/CTO aprova a solução antes do código | PO/CTO aprova a entrega |
 
-Pesquisa e abertura de propostas são permitidas nos três níveis. Para nível 1, exija mudança limitada e reversível, critérios verificáveis e ausência de impacto sensível. Se surgir dúvida ou o escopo crescer, reclassifique e peça a decisão necessária. Uma alteração na própria política de autonomia exige nível 3.
+Pesquisa e abertura de propostas são permitidas nos três níveis dentro das [restrições da issue](#responsabilidade-e-início-manual) e do [modo habilitado](operacao.md#liberações). Para nível 1, exija mudança limitada e reversível, critérios verificáveis e ausência de impacto sensível. Se surgir dúvida ou o escopo crescer, reclassifique e peça a decisão necessária. Uma alteração na própria política de autonomia exige nível 3.
 
 Para aprovar o merge pela sessão ou por decisão explícita registrada na PR, vincule a decisão à PR e ao commit revisado. Reavalie após novos commits. Respeite as proteções de branch. Em caso de bloqueio, registre o motivo, a decisão necessária e o próximo passo.
 
@@ -71,11 +77,11 @@ Para aprovar o merge pela sessão ou por decisão explícita registrada na PR, v
 | [Delivery](../.agents/skills/living-world-delivery/SKILL.md) | A cada 6 horas (4 ciclos por dia) | Retomar ou iniciar uma tarefa autorizada por vez |
 | [Maintenance](../.agents/skills/living-world-maintenance/SKILL.md) | Diária | Identificar falhas de CI, PRs paradas, bloqueios e divergências do quadro |
 
-Antes da ativação, confirme que a execução agendada na conversa certa acessa o Cloud, lê a revisão atual de dev e consulta a fila com as credenciais disponíveis. O estado do PC pessoal é irrelevante para esse teste. Verifique se duas execuções concorrentes conseguem reservar uma única vez a mesma tarefa. Reutilize a branch e a PR existentes em novas tentativas. Um pedido direto na conversa pode antecipar o próximo ciclo. Ajuste a frequência conforme consumo, espera e volume de trabalho.
+Antes da liberação de escrita, confirme que a execução agendada na conversa certa acessa o Cloud, lê a revisão atual de dev e consulta a fila com as credenciais disponíveis. O estado do PC pessoal é irrelevante para esse teste. Verifique se duas execuções concorrentes conseguem reservar uma única vez a mesma tarefa. Reutilize a branch e a PR existentes em novas tentativas. Um pedido direto na conversa pode antecipar o próximo ciclo. Ajuste a frequência conforme consumo, espera e volume de trabalho.
 
 A [pesquisa](../.agents/skills/living-world-research/SKILL.md) atende uma proposta por vez na sessão solicitante. As skills versionadas em `.agents/skills/` podem ser invocadas manualmente. Sua presença no checkout não ativa agendamentos. As skills `aipartner-*` ficam disponíveis para uso manual. O agente implementador verifica o próprio diff e executa os testes com apoio do CI, sem subagente de revisão.
 
-Use os [prompts e critérios de verificação dos pilotos](pilotos-cloud.md) para conferir o ambiente de cada conversa antes de ativar a recorrência.
+Use os [prompts e critérios de verificação dos pilotos](pilotos-cloud.md) para conferir o ambiente de cada conversa durante o primeiro disparo em leitura.
 
 ### Pilotos de leitura agendados
 
@@ -89,7 +95,7 @@ Após o merge da [PR #5](https://github.com/wilknisoliveira/living-world/pull/5)
 
 Na conversa existente, a execução confirmou que o link derivado de `CODEX_THREAD_ID` coincidia com o da #2, publicou a [skill de Delivery](../.agents/skills/living-world-delivery/SKILL.md) no commit `e094e5a` e abriu a [PR #4](https://github.com/wilknisoliveira/living-world/pull/4) para `dev`. O teste usou autorização pela sessão e terminou sem merge. Depois do CI, o PO/CTO aprovou o commit `3fd6d12` na sessão e a PR foi integrada em `dev` no commit `0cdf9d6`. A atualização posterior da mesma branch reutilizou a PR.
 
-Um teste local com dois clones e commits divergentes para a mesma branch aceitou um push e rejeitou o outro. Um terceiro clone recuperou o commit publicado. Isso não evita trabalho duplicado antes do push. Ainda falta validar a reserva concorrente da issue e a retomada após falha entre execuções Cloud.
+Um teste local com dois clones e commits divergentes para a mesma branch aceitou um push e rejeitou o outro. Um terceiro clone recuperou o commit publicado. Isso não evita trabalho duplicado antes do push. O [ensaio entre conversas](pilotos-cloud.md#ensaio-controlado-entre-conversas) demonstrou parada diante de uma reserva ativa. A retomada após falha em ciclos agendados continua pendente.
 
 ### Repetição do piloto de leitura
 
@@ -128,7 +134,7 @@ Referências: [Schedules](https://learn.chatgpt.com/docs/automations#schedule-a-
 Considere o environment e o checkout potencialmente compartilhados. IDs de instância diferentes ou uma branch local igual não demonstram isolamento. A regra vale para trabalho manual e agendado, inclusive retomadas. É uma instrução operacional, sem bloqueio pelo sistema de arquivos.
 
 1. Para leitura, use `git --no-optional-locks status -sb`, `git ls-remote`, `git show` ou o plugin na revisão verificada. Não crie worktree para consultas. Nunca troque a branch, faça pull, limpe ou edite o checkout inicial.
-2. Para escrita autorizada, confirme a autorização e a origem do trabalho. Crie a worktree para executar o [protocolo de reserva](pilotos-cloud.md#reserva-por-issue) antes de editar a entrega. Determine o SHA remoto de `dev` para início ou da branch da entrega para retomada. Se necessário, obtenha o objeto com `git fetch --no-write-fetch-head origin <SHA>`. A administração interna do Git usa metadados compartilhados. Não manipule esses arquivos diretamente.
+2. Para escrita autorizada, confirme a autorização e a origem do trabalho. Crie a worktree. Quando o [protocolo de reserva](pilotos-cloud.md#reserva-por-issue) estiver ativo, reserve antes de editar. Até lá, siga as [condições de escrita manual](operacao.md#liberações). Determine o SHA remoto de `dev` para início ou da branch da entrega para retomada. Se necessário, obtenha o objeto com `git fetch --no-write-fetch-head origin <SHA>`. A administração interna do Git usa metadados compartilhados. Não manipule esses arquivos diretamente.
 3. Escolha um caminho irmão único e inexistente e uma branch local exclusiva. Execute `git worktree add -b <branch-local-exclusiva> <caminho-novo> <SHA>`. Entre nessa raiz. Confira `pwd -P`, `git rev-parse --show-toplevel`, HEAD e estado limpo antes de escrever. Se houver conflito de caminho ou branch, não force nem use uma árvore existente.
 4. Execute comandos, edições, geração de arquivos, dependências, caches, temporários e testes somente na worktree criada nesta execução. Configure diretórios de saída internos e confira os destinos reais, inclusive links simbólicos. Se a ferramenta escrever fora dela, pare. Não contorne o isolamento editando arquivos pelo plugin ou API. Consultas e registros autorizados em issues e PRs continuam sujeitos ao escopo da rotina.
 5. Confira novamente o SHA remoto e a responsabilidade pela tarefa. Publique com push normal de `HEAD:refs/heads/<branch-da-entrega>`, preservando a PR em retomadas. Em divergência, pare sem sobrescrever. Remova apenas sua própria worktree após confirmar publicação e árvore limpa, sem forçar. Preserve pendências e informe o caminho se houver falha.
@@ -159,7 +165,8 @@ O [workflow](../.github/workflows/docs.yml) roda em PRs para `dev` e `main`, inc
 
 ```sh
 python -m pip install --no-cache-dir -r scripts/requirements-ci.txt
-python scripts/check_docs.py
+python -B scripts/check_docs.py
+TMPDIR="$PWD" python -B scripts/test_reserva.py
 git diff --check origin/dev...HEAD
 git diff --check
 git diff --cached --check
@@ -169,7 +176,7 @@ O [validador](../scripts/check_docs.py) confere frontmatter YAML, nome, descriç
 
 ## Publicação futura
 
-A direção do produto, o público e o primeiro experimento precedem a escolha de nicho e tecnologia. As ideias de simulação no repositório são hipóteses exploratórias. A [issue #3](https://github.com/wilknisoliveira/living-world/issues/3) definirá a distribuição, incluindo as alternativas de instalador, web ou outro formato. A implementação do deploy depende dessa decisão e de um MVP publicável.
+A [direção do produto](https://github.com/wilknisoliveira/living-world/issues/10), o público e o primeiro experimento precedem a escolha de nicho e tecnologia. As ideias de simulação no repositório são hipóteses exploratórias. A [issue #3](https://github.com/wilknisoliveira/living-world/issues/3) definirá a distribuição, incluindo as alternativas de instalador, web ou outro formato. A implementação do deploy depende dessa decisão e de um MVP publicável.
 
 A proposta é uma janela diária de madrugada pelo GitHub Actions, inicialmente às 03h de Brasília. Se houver mudanças, selecione a revisão exata de `dev`, valide-a e publique o artefato correspondente. Verifique a entrega e mantenha `main` alinhada à versão efetivamente publicada. Se houver falha, preserve ou restaure a última versão funcional e registre o incidente. A estratégia de reversão depende do formato de distribuição.
 
