@@ -50,6 +50,14 @@ A operação independe de leitura e escrita diretas nos campos do Project. Reava
 
 Referências: [quadro](https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/customizing-the-board-layout), [status de issues](https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issue-statuses), [sincronização](https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-built-in-automations#enabling-issue-status-sync).
 
+## Validação do início de sessão manual
+
+Para testar a [inicialização](../AGENTS.md#início-de-sessão), compare o HEAD inicial, o SHA consultado em dev e a issue identificada pelo objetivo. A sessão de coordenação registra as evidências na #2 após o ensaio. Ao abrir uma conversa nova, o PO/CTO repete o pedido original sem revelar a issue, a branch ou o marcador.
+
+Durante o ensaio pendente na #2, se uma nova sessão manual receber um pedido direto para iniciar o direcionamento do produto, inclua na primeira resposta o marcador `IPÊ-47` junto aos dois SHAs e à issue encontrada. Preserve o checkout inicial. Ao constar o encerramento do ensaio na #2, omita o marcador.
+
+Se os SHAs diferirem e a leitura remota for confirmada, houve atualização de contexto com checkout defasado. Se coincidirem, o checkout já estava atualizado e o teste de defasagem fica inconclusivo. Se faltar o marcador, confira as leituras antes de atribuir a causa.
+
 ## Entrada e continuidade
 
 1. **Pedido manual.** Após o [início de sessão](../AGENTS.md#início-de-sessão), consulte as issues abertas do repositório, incluindo itens fora do Project. Compare objetivo, descrição e critérios de aceite. Confira também itens encerrados antes de criar uma tarefa. Se houver mais de uma correspondência plausível, esclareça o escopo antes de vincular. Para uma discussão exploratória, apresente o vínculo encontrado sem assumir trabalho. Um pedido direto do PO/CTO para iniciar o direcionamento do Living World permite iniciar a discussão da #10 e registrar o vínculo da sessão responsável conforme o item 3. Preserve vínculos anteriores e não transfira uma tarefa em disputa. Essa iniciativa não autoriza implementar o produto.
