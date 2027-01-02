@@ -5,7 +5,7 @@ description: Procurar oportunidades de produto e melhorias no Living World em um
 
 # Descoberta
 
-Para leitura, use o checkout compartilhado sem criar worktree. Antes de qualquer escrita de arquivos, crie uma [worktree exclusiva desta execução](../../../docs/fluxo-de-trabalho.md#worktree-por-execução). Nunca escreva fora dela. Se não puder confirmar o isolamento, pare.
+Consultas preservam o checkout. Para escrita autorizada, siga o [isolamento de escrita](../../../docs/fluxo-de-trabalho.md#isolamento-de-escrita). Use o checkout exclusivo da tarefa Cloud. Se houver risco de compartilhamento, use uma worktree auxiliar.
 
 Conte itens exclusivamente manuais na cobertura. Não os pesquise, atualize ou duplique. Antes de publicar, confirme a liberação para Discovery na #2. Consulte [responsabilidade](../../../docs/fluxo-de-trabalho.md#responsabilidade-e-início-manual) e [liberações](../../../docs/operacao.md#liberações).
 

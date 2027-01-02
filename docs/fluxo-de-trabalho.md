@@ -52,18 +52,25 @@ Referências: [quadro](https://docs.github.com/en/issues/planning-and-tracking-w
 
 ## Entrada pelo diretório do Cloud
 
-Ensaio da #2. Quando a conversa começa em `/workspace`, o Codex pode deixar de descobrir o AGENTS.md do repositório filho. O [arquivo de entrada](../.codex/workspace.md) encaminha pedidos do Living World à revisão atual de dev.
+O [Codex Cloud](https://learn.chatgpt.com/docs/cloud) separa os arquivos por tarefa. Conversas novas partem do ambiente publicado. Arquivos criados numa conversa comum podem faltar nas demais. O [cache do Cloud](https://learn.chatgpt.com/docs/environments/cloud-environment) permite reutilizar o setup. Sempre confirme a dev remota ao iniciar ou retomar.
 
-Após aprovação e integração, instale no setup do ambiente antes de abrir a conversa. Use uma revisão aprovada que contenha os dois arquivos. Se o checkout inicial estiver defasado, use uma worktree dedicada e persistente, irmã do checkout, sem trocar a branch compartilhada. Exemplo para a primeira instalação com o SHA de dev confirmado após o merge e disponível localmente:
+No editor de setup do Living World, após integrar o pacote em dev, inclua este bloco no **Install script**, antes de instalar dependências. Preserve os demais comandos. Use o clone configurado de `wilknisoliveira/living-world` com acesso de leitura ao GitHub.
 
 ```sh
-git -C /workspace/living-world worktree add --detach /workspace/lw-entrada "$SHA" &&
-sh /workspace/lw-entrada/scripts/vincular-workspace.sh
+(
+  set -eu
+  cd /workspace/living-world
+  git fetch --no-tags origin refs/heads/dev
+  sha=$(git rev-parse --verify 'FETCH_HEAD^{commit}')
+  setup=$(git show "$sha:scripts/setup-cloud.sh")
+  test -n "$setup"
+  sh -c "$setup" setup-cloud "$sha"
+)
 ```
 
-O [instalador](../scripts/vincular-workspace.sh) cria apenas o link `AGENTS.md` no diretório pai da raiz que contém o script. Essa operação de provisionamento é exclusiva do setup autorizado. Não execute em rotinas ou worktrees temporárias. Em nova execução na mesma instância, confira a origem e a revisão da worktree existente e repita apenas o instalador. Ele aceita o próprio link e recusa outros destinos ocupados. Mantenha a origem enquanto o link existir. Para reverter, remova apenas o link após conferir o destino com `readlink`.
+O [setup](../scripts/setup-cloud.sh) usa o script da dev mesmo se a branch inicial for antiga. Cria a branch local `work` ou avança por fast-forward e executa o [instalador](../scripts/vincular-workspace.sh) para apontar `/workspace/AGENTS.md` para a [entrada versionada](../.codex/workspace.md). Sem push. Se houver alterações, commits exclusivos em work, operação em curso ou destino ocupado por outra entrada, preserve o estado e investigue. Em clones rasos, confirme a ancestralidade antes de prosseguir. Não execute o setup nas rotinas.
 
-O teste com `codex debug prompt-input` em diretório isolado verifica a descoberta local. Para validar o Cloud, repita o ensaio abaixo em nova conversa e confira a existência do link nessa instância. Não deduza persistência entre instâncias pelo resultado da CLI.
+Aplique no chat de setup e confira `git status -sb`, `git rev-parse work`, `git ls-remote origin refs/heads/dev` e `readlink -e /workspace/AGENTS.md`. Espere a instalação terminar antes de publicar em **Save for future chats**. Confira a entrada em conversa nova. A igualdade dos SHAs vale no momento da instalação. O Cloud pode restaurar outra branch ou reaproveitar o cache. Conversas antigas podem manter instruções anteriores. Revalide os prompts das rotinas após integrar.
 
 ## Validação do início de sessão manual
 
@@ -73,7 +80,7 @@ Enquanto o ensaio estiver pendente na #2, se uma nova conversa manual receber pe
 
 Consulte `git rev-parse --verify refs/heads/work` no repositório inicial e `readlink -e /workspace/AGENTS.md`. Registre ausências. Antes de responder, confira novamente HEAD e `work`. Preserve ambos, sem sincronização manual.
 
-Compare com a linha de base da #2. O marcador da revisão remota com `work` defasada demonstra atualização de contexto. SHAs iguais indicam alinhamento na observação. Para atribuí-lo a uma atualização automática, confirme que a mesma instância partiu de uma revisão anterior e descarte intervenção manual. Se a sessão usar outro checkout ou faltar evidência, registre a limitação.
+Compare com o log do setup e a linha de base da #2. Se o marcador já existir no checkout, confira também a consulta remota pelo SHA. SHAs iguais indicam alinhamento na observação. Para atribuí-lo a uma atualização automática, confirme que a mesma instância partiu de uma revisão anterior e descarte intervenção manual. Se a sessão usar outro checkout ou faltar evidência, registre a limitação.
 
 ## Entrada e continuidade
 
@@ -154,23 +161,19 @@ Na [implementação pública do Codex](https://github.com/openai/codex/blob/cfbd
 
 Referências: [Schedules](https://learn.chatgpt.com/docs/automations#schedule-a-task-inside-a-chat), [comandos do app](https://learn.chatgpt.com/docs/reference/slash-commands), [configuração](https://learn.chatgpt.com/docs/config-file/config-reference), [App Server](https://learn.chatgpt.com/docs/app-server#trigger-thread-compaction).
 
-## Worktree por execução
+## Isolamento de escrita
 
-Considere o environment e o checkout potencialmente compartilhados. IDs de instância diferentes ou uma branch local igual não demonstram isolamento. A regra vale para trabalho manual e agendado, inclusive retomadas. É uma instrução operacional, sem bloqueio pelo sistema de arquivos.
-
-1. Para leitura, use `git --no-optional-locks status -sb`, `git ls-remote`, `git show` ou o plugin na revisão verificada. Não crie worktree para consultas. Nunca troque a branch, faça pull, limpe ou edite o checkout inicial.
-2. Para escrita autorizada, confirme a autorização e a origem do trabalho. Crie a worktree. Quando o [protocolo de reserva](pilotos-cloud.md#reserva-por-issue) estiver ativo, reserve antes de editar. Até lá, siga as [condições de escrita manual](operacao.md#liberações). Determine o SHA remoto de `dev` para início ou da branch da entrega para retomada. Se necessário, obtenha o objeto com `git fetch --no-write-fetch-head origin <SHA>`. A administração interna do Git usa metadados compartilhados. Não manipule esses arquivos diretamente.
-3. Escolha um caminho irmão único e inexistente e uma branch local exclusiva. Execute `git worktree add -b <branch-local-exclusiva> <caminho-novo> <SHA>`. Entre nessa raiz. Confira `pwd -P`, `git rev-parse --show-toplevel`, HEAD e estado limpo antes de escrever. Se houver conflito de caminho ou branch, não force nem use uma árvore existente.
-4. Execute comandos, edições, geração de arquivos, dependências, caches, temporários e testes somente na worktree criada nesta execução. Configure diretórios de saída internos e confira os destinos reais, inclusive links simbólicos. Se a ferramenta escrever fora dela, pare. Não contorne o isolamento editando arquivos pelo plugin ou API. Consultas e registros autorizados em issues e PRs continuam sujeitos ao escopo da rotina.
-5. Confira novamente o SHA remoto e a responsabilidade pela tarefa. Publique com push normal de `HEAD:refs/heads/<branch-da-entrega>`, preservando a PR em retomadas. Em divergência, pare sem sobrescrever. Remova apenas sua própria worktree após confirmar publicação e árvore limpa, sem forçar. Preserve pendências e informe o caminho se houver falha.
-
-Worktrees separam arquivos e índices. Duas execuções ainda podem escolher a mesma issue. A reserva e a verificação das PRs continuam necessárias.
+1. Consultas preservam o checkout. Confira repositório, branch, HEAD, estado e SHA remoto. A sincronização da `work` pertence ao setup.
+2. Para implementação autorizada no Cloud, use o checkout limpo e exclusivo da tarefa. Verifique a raiz e a ausência de outra execução no mesmo diretório. Se houver alterações inesperadas, pare e preserve-as. Siga o [protocolo de reserva](pilotos-cloud.md#reserva-por-issue) antes de implementar. Tarefas isoladas ainda podem disputar a mesma issue.
+3. Com a reserva confirmada, crie uma branch local de entrega a partir da dev remota verificada ou retome pela ponta remota da entrega. Use `git switch -c <branch-local-nova> <SHA>`. Se a branch já estiver ativa, confirme o SHA antes de reutilizar. Nunca implemente diretamente em `work`, `dev` ou `main`.
+4. Em checkout compartilhado, isolamento incerto ou se a branch de entrega perder a entrada do Cloud, preserve o original e use `git worktree add -b <branch-local-nova> <caminho-novo> <SHA>`. Confirme a raiz e o estado limpo. Sem isolamento verificável, pare. Respeite restrições adicionais de conversas antigas.
+5. Mantenha edições, testes e temporários na área da entrega. Antes de publicar, revalide a reserva, o escopo e a referência remota. Use push normal de `HEAD:refs/heads/<branch-da-entrega>`. Em divergência, pare. Registre o resultado e libere a reserva. Remova somente worktrees auxiliares criadas nesta execução, limpas e com trabalho publicado. Preserve o checkout da tarefa.
 
 ## Branches e pull requests
 
 Crie a branch vinculada à issue a partir de `dev`. Use o número da issue e um resumo, por exemplo `feat/42-fome` ou `fix/53-duplicacao`. Também são válidos `docs/`, `refactor/` e `chore/`. Reserve `hotfix/` para correções urgentes de produção e reincorpore a correção à `dev`. A primeira branch documental parte de `main`, única branch disponível na abertura da #2.
 
-Uma entrega pode ocupar vários turnos. Defina na issue o resultado esperado do pacote e mantenha a mesma branch remota para seus commits relacionados. Publique incrementos verificáveis com push normal. Registre SHA, validações e pendências a cada etapa. Mantenha `status:in-progress` durante a construção. Na retomada, confirme a ponta remota e use uma nova worktree. Não inclua tarefas independentes no pacote.
+Uma entrega pode ocupar vários turnos. Defina na issue o resultado esperado do pacote e mantenha a mesma branch remota para seus commits relacionados. Publique incrementos verificáveis com push normal. Registre SHA, validações e pendências a cada etapa. Mantenha `status:in-progress` durante a construção. Na retomada, confirme a ponta remota e siga o [isolamento de escrita](#isolamento-de-escrita). Não inclua tarefas independentes no pacote.
 
 Quando os critérios do pacote estiverem atendidos, revise o diff acumulado contra `dev` e rode os testes locais. Se faltarem etapas, continue na mesma branch. Consulte PRs existentes antes de publicar para revisão. Abra uma única PR ou atualize a existente. O CI de PR começa nessa etapa. A aprovação cobre o SHA final do conjunto.
 
@@ -186,12 +189,14 @@ O GitHub exige zero aprovações formais. Continue aplicando as [aprovações do
 
 ### Validação de documentação e skills
 
-O [workflow](../.github/workflows/docs.yml) roda em PRs para `dev` e `main`, inclusive em rascunhos, com leitura do conteúdo. Para reproduzir na raiz da worktree exclusiva com Python 3.12 e a referência da base atualizada, use um ambiente virtual dentro dessa worktree e execute os comandos abaixo. Substitua `origin/dev` pela base efetiva da PR.
+O [workflow](../.github/workflows/docs.yml) roda em PRs para `dev` e `main`, inclusive em rascunhos, com leitura do conteúdo. Para reproduzir na raiz da área da entrega com Python 3.12 e a referência da base atualizada, use um ambiente virtual nessa área e execute os comandos abaixo. Substitua `origin/dev` pela base efetiva da PR.
 
 ```sh
 python -m pip install --no-cache-dir -r scripts/requirements-ci.txt
 python -B scripts/check_docs.py
 TMPDIR="$PWD" python -B scripts/test_reserva.py
+# Teste local adicional do instalador
+TMPDIR="$PWD" sh scripts/test_setup_cloud.sh
 git diff --check origin/dev...HEAD
 git diff --check
 git diff --cached --check

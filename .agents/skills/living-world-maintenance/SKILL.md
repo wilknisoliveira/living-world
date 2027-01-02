@@ -5,7 +5,7 @@ description: Investigar evidências de falhas funcionais, técnicas e operaciona
 
 # Manutenção do fluxo
 
-Para leitura, use o checkout compartilhado sem criar worktree. Antes de qualquer escrita de arquivos, crie uma [worktree exclusiva desta execução](../../../docs/fluxo-de-trabalho.md#worktree-por-execução). Nunca escreva fora dela. Se não puder confirmar o isolamento, pare.
+Consultas preservam o checkout. Para escrita autorizada, siga o [isolamento de escrita](../../../docs/fluxo-de-trabalho.md#isolamento-de-escrita). Use o checkout exclusivo da tarefa Cloud. Se houver risco de compartilhamento, use uma worktree auxiliar.
 
 Mantenha o relatório privado. Itens exclusivamente manuais não são oportunidades de retomada pela automação. Consulte [responsabilidade](../../../docs/fluxo-de-trabalho.md#responsabilidade-e-início-manual) e [liberações](../../../docs/operacao.md#liberações).
 

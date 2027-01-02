@@ -7,7 +7,7 @@ Projeto greenfield em fase exploratória. O repositório ainda não contém cód
 Antes da primeira resposta de conteúdo sobre o Living World, inclusive em discussão de produto sem código, siga estes passos. Repita ao retomar após interrupção ou compactação.
 
 1. Confirme o repositório, a branch e o HEAD do checkout inicial sem alterá-lo. Obtenha o SHA atual de `refs/heads/dev` com `git ls-remote origin refs/heads/dev` ou pelo plugin GitHub. A branch local e `origin/dev` podem estar defasadas.
-2. Leia uma vez o `AGENTS.md` e as leituras obrigatórias no SHA remoto confirmado, pelo plugin com `ref=<SHA>` ou `git show <SHA>:<caminho>`. Consulte a skill aplicável nessa revisão. Se não puder confirmar a revisão, informe a limitação e não assuma tarefas nem escreva. Não sincronize o checkout compartilhado para obter contexto.
+2. Leia uma vez o `AGENTS.md` e as leituras obrigatórias no SHA remoto confirmado, pelo plugin com `ref=<SHA>` ou `git show <SHA>:<caminho>`. Consulte a skill aplicável nessa revisão. Se não puder confirmar a revisão, informe a limitação e não assuma tarefas nem escreva. Não sincronize a branch local para obter contexto.
 3. Para pedidos manuais, procure no GitHub a issue correspondente pelo objetivo, mesmo sem número no pedido. Verifique escopo, restrições e responsável antes de agir. Siga a [entrada e continuidade](docs/fluxo-de-trabalho.md#entrada-e-continuidade) da revisão confirmada. Informe brevemente a issue encontrada e o SHA de dev consultado.
 
 ## Objetivo
@@ -26,7 +26,7 @@ Antes da primeira resposta de conteúdo sobre o Living World, inclusive em discu
 
 ## Isolamento de escrita
 
-Trate o checkout inicial como compartilhado e somente leitura. Antes de criar, editar ou excluir qualquer arquivo, crie uma nova worktree Git exclusiva desta execução e confirme sua raiz. Toda escrita de arquivos fica dentro dela, inclusive em uso manual, scripts e testes. Nunca reutilize a worktree de outra execução. Sem isolamento verificável, pare. Siga o [procedimento de worktrees](docs/fluxo-de-trabalho.md#worktree-por-execução).
+No Cloud, use o checkout exclusivo e limpo da tarefa em branch de entrega. Em diretório compartilhado ou isolamento incerto, crie uma worktree auxiliar. Siga o [isolamento de escrita](docs/fluxo-de-trabalho.md#isolamento-de-escrita). Consultas preservam o checkout. Só o setup sincroniza `work`.
 
 ## Responsabilidade
 
@@ -38,7 +38,7 @@ Em implementações manuais e agendadas, siga a [skill de Delivery](.agents/skil
 
 ## Entregas em vários turnos
 
-Agrupe commits relacionados na mesma [branch de trabalho](docs/fluxo-de-trabalho.md#branches-e-pull-requests). Registre a referência remota e o próximo passo na issue. Ao retomar, crie outra worktree a partir do SHA publicado. Abra uma única PR quando o pacote estiver pronto para revisão. Encerrar um turno não exige abrir PR.
+Agrupe commits relacionados na mesma [branch de trabalho](docs/fluxo-de-trabalho.md#branches-e-pull-requests). Registre a referência remota e o próximo passo na issue. Ao retomar, confirme a ponta remota antes de continuar. Abra uma única PR quando o pacote estiver pronto para revisão. Encerrar um turno não exige abrir PR.
 
 ## Como documentar para as próximas sessões
 
