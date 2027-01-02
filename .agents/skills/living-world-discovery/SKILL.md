@@ -7,6 +7,7 @@ description: Procurar oportunidades de produto e melhorias no Living World em um
 
 Para leitura, use o checkout compartilhado sem criar worktree. Antes de qualquer escrita de arquivos, crie uma [worktree exclusiva desta execução](../../../docs/fluxo-de-trabalho.md#worktree-por-execução). Nunca escreva fora dela. Se não puder confirmar o isolamento, pare.
 
+Conte itens exclusivamente manuais na cobertura. Não os pesquise, atualize ou duplique. Antes de publicar, confirme a liberação para Discovery na #2. Consulte [responsabilidade](../../../docs/fluxo-de-trabalho.md#responsabilidade-e-início-manual) e [liberações](../../../docs/operacao.md#liberações).
 
 1. Leia [AGENTS.md](../../../AGENTS.md) e as leituras obrigatórias. Confirme ambiente, revisão e modo de execução conforme o [fluxo de retomada](../../../docs/fluxo-de-trabalho.md#contexto-das-execuções-recorrentes). Use o plugin GitHub primeiro e `gh` para operações indisponíveis.
 2. **Direção.** Identifique o objetivo aprovado pelo PO/CTO e cite onde foi registrado. Hipóteses do protótipo, perguntas em aberto e ideias no backlog não equivalem a decisões. Enquanto o núcleo do produto estiver indefinido, não proponha funcionalidades, mecânicas, arquitetura ou stack. Não converta a falta de direção em novas tarefas. Limite a análise a problemas observados em trabalho já autorizado.

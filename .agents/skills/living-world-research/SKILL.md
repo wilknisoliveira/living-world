@@ -7,6 +7,7 @@ description: Investigar uma proposta ou issue específica do Living World para e
 
 Para leitura, use o checkout compartilhado sem criar worktree. Antes de qualquer escrita de arquivos, crie uma [worktree exclusiva desta execução](../../../docs/fluxo-de-trabalho.md#worktree-por-execução). Nunca escreva fora dela. Se não puder confirmar o isolamento, pare.
 
+Herde as restrições da rotina solicitante. Se o início for exclusivamente manual, exija o pedido direto do responsável antes de pesquisar. Consulte [responsabilidade](../../../docs/fluxo-de-trabalho.md#responsabilidade-e-início-manual) e [liberações](../../../docs/operacao.md#liberações).
 
 Use na sessão que solicitou a investigação. Receba a issue ou a pergunta de Discovery, Delivery ou do PO/CTO e respeite o modo de leitura ou escrita da chamada.
 
