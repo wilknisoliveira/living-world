@@ -53,7 +53,7 @@ Referências: [quadro](https://docs.github.com/en/issues/planning-and-tracking-w
 ## Entrada e continuidade
 
 1. **Pedido manual.** O PO/CTO abre uma issue ou descreve o pedido em uma conversa. O Codex procura trabalho equivalente, cria ou aproveita a issue, faz a pesquisa e propõe critérios de aceite. A triagem deve identificar também issues abertas diretamente no GitHub.
-2. **Descoberta diária.** O Codex consulta a direção aprovada, o repositório, o quadro, issues, PRs e falhas de CI. Aplique os [critérios de Discovery](../.agents/skills/living-world-discovery/SKILL.md). Exija direção aprovada, evidência de impacto atual e ausência de cobertura nas issues, inclusive subtarefas com outro título. Sem acesso suficiente ao backlog, encerre sem propor. Enquanto o núcleo do produto estiver indefinido, suspenda sugestões de produto e limite a análise a problemas comprovados no trabalho autorizado. Zero propostas é um resultado válido. O limite diário é de duas.
+2. **Descoberta diária.** Siga as [fontes D1–D10](../.agents/skills/living-world-discovery/SKILL.md#fontes-em-ordem). Confirme a direção aprovada antes de investigar produto. Selecione uma área por ciclo. Sem cobertura do backlog, evidência de benefício ou verificação do estado atual, encerre sem propor. Zero propostas é válido. O teto diário é de duas.
 3. **Conversa privada.** Use o título `[#<número>] <assunto>`. O PO/CTO autorizou a publicação do endereço direto da sessão de trabalho na issue pública. Use `[Abrir sessão no Codex](https://chatgpt.com/local/<CODEX_THREAD_ID>)` com o ID da conversa responsável pela tarefa. O proprietário validou a reabertura da #2. Preserve o vínculo principal ao executar triagens e pilotos. Não gere links de compartilhamento. Se o ID não estiver disponível, use a referência à issue no título e deixe a URL pendente.
 4. **Autorização.** O PO/CTO pode pedir a implementação na sessão ou aplicar `status:ready` na issue, inclusive pelo card. Registre a decisão e o escopo. Antes de marcar uma tarefa como pronta, confirme que o nível permite implementação autônoma e que não há restrição adicional de início ou piloto pendente de aprovação. Reavalie o escopo se a issue mudar. A aprovação do merge segue a tabela abaixo.
 
@@ -75,7 +75,7 @@ Para aprovar o merge pela sessão ou por decisão explícita registrada na PR, v
 | --- | --- | --- |
 | [Discovery](../.agents/skills/living-world-discovery/SKILL.md) | Diária | Zero a duas propostas fundamentadas |
 | [Delivery](../.agents/skills/living-world-delivery/SKILL.md) | A cada 6 horas (4 ciclos por dia) | Retomar ou iniciar uma tarefa autorizada por vez |
-| [Maintenance](../.agents/skills/living-world-maintenance/SKILL.md) | Diária | Identificar falhas de CI, PRs paradas, bloqueios e divergências do quadro |
+| [Maintenance](../.agents/skills/living-world-maintenance/SKILL.md) | Diária | Diagnosticar problemas comprovados pelas [fontes M1–M8](../.agents/skills/living-world-maintenance/SKILL.md#fontes-em-ordem) sem executar testes ou disparar CI |
 
 Antes da liberação de escrita, confirme que a execução agendada na conversa certa acessa o Cloud, lê a revisão atual de dev e consulta a fila com as credenciais disponíveis. O estado do PC pessoal é irrelevante para esse teste. Verifique se duas execuções concorrentes conseguem reservar uma única vez a mesma tarefa. Reutilize a branch e a PR existentes em novas tentativas. Um pedido direto na conversa pode antecipar o próximo ciclo. Ajuste a frequência conforme consumo, espera e volume de trabalho.
 
