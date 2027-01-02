@@ -69,9 +69,11 @@ O teste com `codex debug prompt-input` em diretório isolado verifica a descober
 
 Para testar a [inicialização](../AGENTS.md#início-de-sessão), compare o HEAD inicial, o SHA consultado em dev e a issue identificada pelo objetivo. A sessão de coordenação registra as evidências na #2 após o ensaio. Ao abrir uma conversa nova, o PO/CTO repete o pedido original sem revelar a issue, a branch ou o marcador.
 
-Durante o ensaio pendente na #2, se uma nova sessão manual receber um pedido direto para iniciar o direcionamento do produto, inclua na primeira resposta o marcador `IPÊ-47` junto aos dois SHAs e à issue encontrada. Preserve o checkout inicial. Ao constar o encerramento do ensaio na #2, omita o marcador.
+Enquanto o ensaio estiver pendente na #2, se uma nova conversa manual receber pedido direto para iniciar o direcionamento do produto, inclua na primeira resposta uma linha com o marcador `JATOBÁ-83`, issue encontrada, branch e HEAD iniciais, SHA da `work` local, SHA da `dev` remota e destino de `/workspace/AGENTS.md`. Indique se recebeu as instruções de entrada automaticamente ou se precisou buscá-las. Após o encerramento registrado na #2, omita essa linha.
 
-Se os SHAs diferirem e a leitura remota for confirmada, houve atualização de contexto com checkout defasado. Se coincidirem, o checkout já estava atualizado e o teste de defasagem fica inconclusivo. Se faltar o marcador, confira as leituras antes de atribuir a causa.
+Consulte `git rev-parse --verify refs/heads/work` no repositório inicial e `readlink -e /workspace/AGENTS.md`. Registre ausências. Antes de responder, confira novamente HEAD e `work`. Preserve ambos, sem sincronização manual.
+
+Compare com a linha de base da #2. O marcador da revisão remota com `work` defasada demonstra atualização de contexto. SHAs iguais indicam alinhamento na observação. Para atribuí-lo a uma atualização automática, confirme que a mesma instância partiu de uma revisão anterior e descarte intervenção manual. Se a sessão usar outro checkout ou faltar evidência, registre a limitação.
 
 ## Entrada e continuidade
 
