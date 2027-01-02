@@ -9,7 +9,7 @@ Verifique se a mensagem agendada chega à conversa prevista, se o checkout está
 Inclua este trecho em todo prompt operacional, mesmo que a revisão inicial do checkout ainda não contenha estas instruções.
 
 ```text
-Trate o checkout inicial como compartilhado e somente leitura. Para consultas não crie worktree. Antes de criar, editar ou excluir arquivos, crie uma worktree nova e exclusiva desta execução conforme docs/fluxo-de-trabalho.md na dev atual. Confira a raiz e nunca escreva arquivos fora dela. Pare se não puder garantir isso. A criação da worktree não concede autorização para implementar.
+Consultas preservam o checkout. Para escrita autorizada, siga o isolamento de escrita da dev atual. Use o checkout exclusivo da tarefa Cloud. Se houver risco de compartilhamento, use uma worktree auxiliar.
 ```
 
 ## Mensagem inicial por conversa
@@ -39,19 +39,19 @@ Os prompts de leitura acima servem apenas para o piloto. Ao ativar a rotina, man
 
 ## Reserva por issue
 
-Em avaliação na #2. Para ensaiar sem publicar, execute o [teste local](../scripts/test_reserva.py) em uma worktree nova com `TMPDIR="$PWD" python -B scripts/test_reserva.py`. O teste cria um remoto Git temporário e dois clones dentro da worktree. Não habilite o [utilitário](../scripts/reserva.py) nas rotinas recorrentes até validar o protocolo entre sessões Cloud. As operações de publicação do utilitário usam o remoto `origin` do diretório atual.
+Confira a ativação de C2 na #2. Para ensaiar sem publicar, execute o [teste local](../scripts/test_reserva.py) na área isolada com `TMPDIR="$PWD" python -B scripts/test_reserva.py`. O teste cria um remoto Git temporário e dois clones nessa área. Não habilite o [utilitário](../scripts/reserva.py) nas rotinas recorrentes até validar o protocolo entre sessões Cloud. As operações de publicação do utilitário usam o remoto `origin` do diretório atual.
 
 A reserva é cooperativa. Todos os participantes precisam usar a mesma referência `refs/heads/lw-reservas/<número>`, independentemente do nome da branch de entrega. A referência guarda um histórico separado com árvore vazia. O estado livre permanece registrado. Não apague nem force a referência.
 
 1. Confira repositório, autorização, estado da issue, responsável e PR antes de tentar reservar. Em leitura ou sem item autorizado, encerre sem publicação.
 2. No ensaio de escrita, use `reservar N`. Só continue se o processo terminar com sucesso e confirmar `ativa SHA`. Dois candidatos criam commits diferentes a partir do mesmo estado. O Git aceita somente um avanço normal. Em caso de erro ou resultado incerto, pare e compare o SHA da tentativa com `consultar N`.
-3. Registre o SHA confirmado e a sessão responsável no andamento da issue. Revalide escopo, autorização e propriedade com `verificar N SHA` antes de editar e publicar. O SHA é público e não autentica o responsável. Uma reserva não substitui autorização, proteção de branch ou isolamento em worktree.
+3. Registre o SHA confirmado e a sessão responsável no andamento da issue. Revalide escopo, autorização e propriedade com `verificar N SHA` antes de editar e publicar. O SHA é público e não autentica o responsável. Uma reserva não substitui autorização, proteção de branch ou isolamento de escrita.
 4. Registre branch, commit da entrega, validações e próximo passo antes de `liberar N SHA`. A liberação vale para a execução atual. A branch remota da entrega persiste entre turnos. Se uma sessão parar abruptamente, a reserva não expira. Confirme que ela parou e reconcilie o registro antes de qualquer recuperação. Se houver dúvida, solicite decisão ao PO/CTO.
 5. Exija uma única execução vencedora, recusa de SHA obsoleto, recuperação após interrupção e ausência de PR duplicada. A simulação em clones locais não cobre as permissões do GitHub, o disparo simultâneo de Schedules ou a recuperação de trabalho local perdido.
 
 ### Interrupções e recuperação
 
-Use `python -B scripts/reserva.py` seguido dos argumentos abaixo na worktree exclusiva. Confira o repositório de leitura e de push. Use o utilitário da revisão aprovada de dev, inclusive ao retomar uma branch antiga. Se os scripts divergirem, leia o conteúdo de dev pelo SHA confirmado e execute essa versão em uma worktree exclusiva de controle. Falhas de rede e respostas ambíguas interrompem a execução.
+Use `python -B scripts/reserva.py` seguido dos argumentos abaixo na área isolada. Confira o repositório de leitura e de push. Use o utilitário da revisão aprovada de dev, inclusive ao retomar uma branch antiga. Se os scripts divergirem, leia o conteúdo de dev pelo SHA confirmado e execute essa versão em uma worktree exclusiva de controle. Falhas de rede e respostas ambíguas interrompem a execução.
 
 - `consultar N` mostra a situação atual. Para inspeção sem escrita, use o plugin para ler a referência e a mensagem do commit. Não confunda as branches administrativas `lw-reservas/*` com implementações ou PRs.
 - Confronte o SHA ativo com a sessão, a tentativa registrada, o último push e a PR. Tempo decorrido, ausência de resposta ou uma label não comprovam abandono. Se o dono ainda opera ou a parada é incerta, não tome a reserva. Encaminhe o bloqueio ao PO/CTO.
