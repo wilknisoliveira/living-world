@@ -36,6 +36,20 @@ No Project nº 1, use filtros independentes. Para conferir via busca de issues a
 | Em execução | `label:"status:in-progress"` | Sessão, branch e reserva |
 | Revisão | `label:"status:review"` | PR, último SHA, CI e aprovação |
 
+## Memória operacional
+
+No início, consulte o último resumo privado concluído na conversa da própria rotina, se disponível. Releia a #2, a issue em foco, a revisão remota e as evidências atuais. O GitHub preserva o estado compartilhado. O resumo serve para localizar o ponto de retomada e nunca concede autorização.
+
+Ao concluir, inclua no relatório privado uma linha com data e fuso, SHA de dev, cobertura, resultado, referências e próxima verificação. Registre também o que ficou sem cobertura. Evite logs brutos, segredos e reprodução de conversas. Não abra issues ou branches para armazenar esses resumos.
+
+| Rotina | Informação específica | Se faltar o resumo |
+| --- | --- | --- |
+| Delivery | Issue, branch, SHA publicado, PR e estado da reserva | Reconcilie issue, referência, PR e reserva. Pare se a responsabilidade for incerta. |
+| Discovery | Área analisada, fontes e motivo de descarte | Releia a direção e o backlog. Use o recorte de D7 e sinalize a lacuna de histórico. |
+| Maintenance | Janela de CI, fontes consultadas e última consulta semanal conhecida | Consulte as últimas 24 horas de CI. Se a data de M6 for desconhecida, confira os alertas acessíveis e anote a data. |
+
+Após falha ou compactação, um ciclo parcial não comprova cobertura completa. Não presuma retenção do histórico. Valide a retomada comparando as referências do resumo com as fontes atuais no ciclo seguinte.
+
 ## Medição
 
 Use o relatório privado de cada ciclo. Agrupe por rotina e dia em America/Sao_Paulo. Identifique o disparo para evitar contagem dupla. Separe itens em espera de ciclos sem elegíveis.
