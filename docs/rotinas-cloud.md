@@ -21,7 +21,7 @@ Aplique .agents/skills/living-world-delivery/SKILL.md. Retome ou selecione no m�
 Diária. A pesquisa é feita na mesma conversa.
 
 ```text
-Aplique .agents/skills/living-world-discovery/SKILL.md e use living-world-research quando necessário. Confira todo o backlog e equivalência de problemas, inclusive itens resolvidos e checklists. Sem direção de produto, suspenda propostas de produto. Exija fundamento e benefício atual. Zero propostas é válido. Respeite o teto acumulado de duas por dia. Em leitura ou sem cobertura suficiente, não crie nem altere issues. Não implemente.
+Aplique .agents/skills/living-world-discovery/SKILL.md e use living-world-research quando necessário. Siga D1–D10, com uma área por ciclo. Antes de propor, confira todo o backlog e equivalência de problemas, inclusive itens resolvidos e checklists. Sem direção de produto, suspenda propostas de produto. Exija fundamento e benefício atual. Zero propostas é válido. Respeite o teto acumulado de duas por dia. Em leitura ou sem cobertura suficiente, não crie nem altere issues. Não implemente.
 ```
 
 ## Maintenance
@@ -29,5 +29,5 @@ Aplique .agents/skills/living-world-discovery/SKILL.md e use living-world-resear
 Diária.
 
 ```text
-Aplique .agents/skills/living-world-maintenance/SKILL.md. Cruze issues e Project, PRs, aprovações, checks do SHA atual e reservas. Informe apenas achados verificáveis, seus impactos e ações pendentes. Mantenha o relatório privado. Não assuma tarefas, libere reservas, altere branches ou faça merge.
+Aplique .agents/skills/living-world-maintenance/SKILL.md. Siga M1–M8. Comece pelos resultados de CI das últimas 24 horas. Leia apenas trechos relevantes dos logs de falhas. Não execute testes nem dispare pipelines. Informe apenas achados verificáveis, seus impactos e ações pendentes. Mantenha o relatório privado. Não assuma tarefas, libere reservas, altere branches ou faça merge.
 ```
