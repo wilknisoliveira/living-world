@@ -50,6 +50,21 @@ A operação independe de leitura e escrita diretas nos campos do Project. Reava
 
 Referências: [quadro](https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/customizing-the-board-layout), [status de issues](https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issue-statuses), [sincronização](https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-built-in-automations#enabling-issue-status-sync).
 
+## Entrada pelo diretório do Cloud
+
+Ensaio da #2. Quando a conversa começa em `/workspace`, o Codex pode deixar de descobrir o AGENTS.md do repositório filho. O [arquivo de entrada](../.codex/workspace.md) encaminha pedidos do Living World à revisão atual de dev.
+
+Após aprovação e integração, instale no setup do ambiente antes de abrir a conversa. Use uma revisão aprovada que contenha os dois arquivos. Se o checkout inicial estiver defasado, use uma worktree dedicada e persistente, irmã do checkout, sem trocar a branch compartilhada. Exemplo para a primeira instalação com o SHA de dev confirmado após o merge e disponível localmente:
+
+```sh
+git -C /workspace/living-world worktree add --detach /workspace/lw-entrada "$SHA" &&
+sh /workspace/lw-entrada/scripts/vincular-workspace.sh
+```
+
+O [instalador](../scripts/vincular-workspace.sh) cria apenas o link `AGENTS.md` no diretório pai da raiz que contém o script. Essa operação de provisionamento é exclusiva do setup autorizado. Não execute em rotinas ou worktrees temporárias. Em nova execução na mesma instância, confira a origem e a revisão da worktree existente e repita apenas o instalador. Ele aceita o próprio link e recusa outros destinos ocupados. Mantenha a origem enquanto o link existir. Para reverter, remova apenas o link após conferir o destino com `readlink`.
+
+O teste com `codex debug prompt-input` em diretório isolado verifica a descoberta local. Para validar o Cloud, repita o ensaio abaixo em nova conversa e confira a existência do link nessa instância. Não deduza persistência entre instâncias pelo resultado da CLI.
+
 ## Validação do início de sessão manual
 
 Para testar a [inicialização](../AGENTS.md#início-de-sessão), compare o HEAD inicial, o SHA consultado em dev e a issue identificada pelo objetivo. A sessão de coordenação registra as evidências na #2 após o ensaio. Ao abrir uma conversa nova, o PO/CTO repete o pedido original sem revelar a issue, a branch ou o marcador.
